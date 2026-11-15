@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>GymLog · Ivo</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0e1116;--card:#181d25;--card2:#212733;--ink:#f3f4f2;--dim:#8b93a0;--line:#2b323d;
+  --acc:#3ecf8e;--acc2:#33b1d6;--run:#f2683c;--gold:#f5c451;--danger:#e2555a;
+  --radius:14px;
+}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);
+  font-size:16px;line-height:1.5;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:560px;margin:0 auto;padding:1rem 1rem 6rem}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;padding-top:.5rem}
+header h1{font-size:1.4rem;font-weight:800;letter-spacing:-.01em}
+header h1 .g{color:var(--acc)}
+header .data-btn{background:var(--card2);border:1px solid var(--line);color:var(--dim);font-size:13px;
+  padding:7px 12px;border-radius:20px;cursor:pointer}
+h2{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:1.4rem 0 .7rem}
+
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick button{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem .8rem;
+  color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;text-align:left;transition:border-color .15s}
+.pick button:active{border-color:var(--acc)}
+.pick button small{display:block;color:var(--dim);font-weight:400;font-size:12px;margin-top:3px}
+.pick button.a{border-left:4px solid var(--acc)}
+.pick button.b{border-left:4px solid var(--acc2)}
+.pick button.custom{border-left:4px solid var(--gold);grid-column:1/-1}
+
+.hist-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;
+  margin-bottom:9px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hist-item .ht{font-weight:600;font-size:14.5px}
+.hist-item .hd{font-size:12px;color:var(--dim);margin-top:2px}
+.hist-item .hbadge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--card2);color:var(--dim);white-space:nowrap}
+.empty{color:var(--dim);font-size:14px;text-align:center;padding:2rem 1rem;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* workout screen */
+.ex-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin-bottom:11px}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:.5rem}
+.ex-name{font-weight:700;font-size:15px}
+.ex-target{font-size:12px;color:var(--dim);margin-top:1px}
+.ex-last{font-size:12px;color:var(--gold);margin-top:3px}
+.ex-del{background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
+.sets{display:flex;flex-direction:column;gap:7px;margin-top:.6rem}
+.set-row{display:flex;align-items:center;gap:8px}
+.set-row .snum{width:22px;color:var(--dim);font-size:13px;font-weight:600;flex-shrink:0}
+.set-row input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);font-size:17px;padding:11px 10px;text-align:center;font-weight:600}
+.set-row input:focus{outline:none;border-color:var(--acc)}
+.set-row .unit{color:var(--dim);font-size:13px;flex-shrink:0;width:18px}
+.set-row .srm{background:none;border:none;color:var(--dim);font-size:17px;cursor:pointer;padding:0 2px;flex-shrink:0}
+.addset{background:var(--card2);border:1px dashed var(--line);color:var(--acc);border-radius:10px;
+  padding:9px;width:100%;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px}
+.addex{background:var(--card2);border:1px dashed var(--line);color:var(--gold);border-radius:var(--radius);
+  padding:.9rem;width:100%;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:11px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);
+  padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));display:flex;gap:10px;max-width:560px;margin:0 auto}
+.bar button{flex:1;border:none;border-radius:var(--radius);padding:1rem;font-size:15px;font-weight:700;cursor:pointer}
+.bar .save{background:var(--acc);color:#07120c}
+.bar .cancel{flex:0 0 auto;background:var(--card2);color:var(--dim);border:1px solid var(--line);padding:1rem 1.3rem}
+
+/* detail */
+.det-ex{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;margin-bottom:9px}
+.det-ex .dn{font-weight:700;font-size:14.5px;margin-bottom:.4rem}
+.det-sets{display:flex;flex-wrap:wrap;gap:6px}
+.det-sets .chip{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
+.det-sets .chip b{color:var(--acc)}
+
+/* progress mini */
+.prog{margin-top:.5rem;display:flex;align-items:flex-end;gap:3px;height:34px}
+.prog .b{flex:1;background:var(--acc);border-radius:2px 2px 0 0;min-height:3px;opacity:.75}
+
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;max-width:420px;width:92%;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{font-size:1.05rem;margin-bottom:.8rem}
+dialog input,dialog select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);font-size:16px;padding:11px;margin-bottom:.7rem}
+dialog .drow{display:flex;gap:8px;margin-top:.4rem}
+dialog button{flex:1;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer}
+dialog .ok{background:var(--acc);color:#07120c}
+dialog .no{background:var(--card2);color:var(--dim);border:1px solid var(--line)}
+dialog .no.danger{color:var(--danger)}
+.muted{color:var(--dim);font-size:12.5px;line-height:1.5}
+.back{background:none;border:none;color:var(--acc);font-size:14px;font-weight:600;cursor:pointer;padding:0;margin-bottom:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// ---------- Data ----------
+const KEY='gymlog_v1';
+const DEFAULT_EX={
+  A:[  // Silovna A: dřep + tah (záda) + core
+    {n:'Zadní/goblet dřep',t:'3×10'},
+    {n:'Rumunský mrtvý tah',t:'3×10'},
+    {n:'Přítahy / veslování (nebo shyby)',t:'3×10 · záda/plavání'},
+    {n:'Hip thrust',t:'3×12'},
+    {n:'Pallof press',t:'3×10/strana'},
+    {n:'Výpony na jedné noze',t:'3×12/noha · kotník'},
+  ],
+  B:[  // Silovna B: hinge + tlak (ramena/hrudník) + manžeta
+    {n:'Mrtvý tah',t:'3×8'},
+    {n:'Bulharský dřep',t:'3×8/noha'},
+    {n:'Tlak nad hlavu (shoulder press)',t:'3×10 · ramena'},
+    {n:'Kliky / bench press',t:'3×10 · hrudník'},
+    {n:'Vnější rotace + face pull (guma)',t:'3×12 · manžeta'},
+    {n:'Side plank',t:'3×30s/strana'},
+  ]
+};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{workouts:[]}}catch(e){return{workouts:[]}}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){alert('Nepodařilo se uložit (úložiště prohlížeče nedostupné).')}}
+let db=load();
+let draft=null; // rozpracovaný trénink
+
+// ---------- Helpers ----------
+const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const fmtDate=(iso)=>{const d=new Date(iso);return d.toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric',year:'numeric'})};
+const dayName=(iso)=>new Date(iso).toLocaleDateString('cs-CZ',{weekday:'long'});
+function lastFor(exName){ // najdi posledni zaznam cviku
+  for(let i=db.workouts.length-1;i>=0;i--){
+    const e=db.workouts[i].entries.find(x=>x.exercise===exName && x.sets.some(s=>s.weight||s.reps));
+    if(e)return{date:db.workouts[i].date,sets:e.sets.filter(s=>s.weight||s.reps)};
+  }
+  return null;
+}
+function historyFor(exName){ // vsechny max vahy v case
+  const out=[];
+  db.workouts.forEach(w=>{
+    const e=w.entries.find(x=>x.exercise===exName);
+    if(e){const mx=Math.max(0,...e.sets.map(s=>+s.weight||0));if(mx>0)out.push(mx)}
+  });
+  return out;
+}
+
+// ---------- Render: Home ----------
+function home(){
+  draft=null;
+  const app=document.getElementById('app');app.innerHTML='';
+  app.append($(`<header><h1><span class="g">Gym</span>Log</h1><button class="data-btn" id="dataBtn">⋯ data</button></header>`));
+
+  app.append($(`<h2>Nový trénink</h2>`));
+  const pick=$(`<div class="pick"></div>`);
+  pick.append($(`<button class="a" data-t="A">Silovna A<small>Dřep + tah (záda) + core</small></button>`));
+  pick.append($(`<button class="b" data-t="B">Silovna B<small>Hinge + tlak (ramena) + manžeta</small></button>`));
+  pick.append($(`<button class="custom" data-t="custom">+ Vlastní trénink<small>Postav si vlastní sestavu</small></button>`));
+  pick.querySelectorAll('button').forEach(b=>b.onclick=()=>startWorkout(b.dataset.t));
+  app.append(pick);
+
+  app.append($(`<h2>Historie (${db.workouts.length})</h2>`));
+  if(!db.workouts.length){
+    app.append($(`<div class="empty">Zatím žádný trénink.<br>Začni výběrem nahoře. 💪</div>`));
+  }else{
+    [...db.workouts].reverse().forEach(w=>{
+      const sets=w.entries.reduce((a,e)=>a+e.sets.filter(s=>s.weight||s.reps).length,0);
+      const it=$(`<div class="hist-item"><div><div class="ht">${w.title}</div><div class="hd">${dayName(w.date)} ${fmtDate(w.date)} · ${sets} sérií</div></div><div class="hbadge">${w.type}</div></div>`);
+      it.onclick=()=>detail(w.id);
+      app.append(it);
+    });
+  }
+  document.getElementById('dataBtn').onclick=dataDialog;
+}
+
+// ---------- Render: Workout entry ----------
+function startWorkout(type){
+  const today=new Date().toISOString().slice(0,10);
+  let entries,title;
+  if(type==='custom'){entries=[];title='Vlastní trénink';}
+  else{entries=DEFAULT_EX[type].map(e=>({exercise:e.n,target:e.t,sets:[{weight:'',reps:''}]}));
+       title=type==='A'?'Silovna A':'Silovna B';}
+  draft={id:Date.now(),date:today,type:type==='custom'?'Vlastní':type,title,entries};
+  workoutScreen();
+}
+function workoutScreen(){
+  const app=document.getElementById('app');app.innerHTML='';
+  app.append($(`<button class="back" id="bk">‹ Zpět bez uložení</button>`));
+  const hd=$(`<header><h1>${draft.title}</h1></header>`);
+  app.append(hd);
+  const dateIn=$(`<input type="date" value="${draft.date}" style="width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px;margin-bottom:1rem;font-size:15px">`);
+  dateIn.onchange=()=>draft.date=dateIn.value;
+  app.append(dateIn);
+
+  draft.entries.forEach((en,ei)=>app.append(exCard(en,ei)));
+  const addEx=$(`<button class="addex">+ Přidat cvik</button>`);
+  addEx.onclick=addExercise;
+  app.append(addEx);
+
+  const bar=$(`<div class="bar"><button class="cancel" id="cx">Zrušit</button><button class="save" id="sv">Uložit trénink</button></div>`);
+  document.body.append(bar);
+  document.getElementById('bk').onclick=()=>{bar.remove();home()};
+  document.getElementById('cx').onclick=()=>{bar.remove();home()};
+  document.getElementById('sv').onclick=()=>{saveWorkout();bar.remove()};
+}
+function exCard(en,ei){
+  const last=lastFor(en.exercise);
+  const lastTxt=last?`minule: ${last.sets.map(s=>`${s.weight||'–'}kg×${s.reps||'–'}`).join(', ')} (${fmtDate(last.date)})`:'první záznam';
+  const card=$(`<div class="ex-card"></div>`);
+  card.append($(`<div class="ex-head"><div><div class="ex-name">${en.exercise}</div>${en.target?`<div class="ex-target">cíl: ${en.target}</div>`:''}<div class="ex-last">${lastTxt}</div></div><button class="ex-del" title="odebrat cvik">✕</button></div>`));
+  card.querySelector('.ex-del').onclick=()=>{draft.entries.splice(ei,1);workoutScreen()};
+  const sets=$(`<div class="sets"></div>`);
+  en.sets.forEach((s,si)=>sets.append(setRow(en,s,si)));
+  card.append(sets);
+  const add=$(`<button class="addset">+ série</button>`);
+  add.onclick=()=>{en.sets.push({weight:'',reps:''});workoutScreen()};
+  card.append(add);
+  return card;
+}
+function setRow(en,s,si){
+  const row=$(`<div class="set-row"><span class="snum">${si+1}</span></div>`);
+  const w=$(`<input type="number" inputmode="decimal" placeholder="váha" value="${s.weight}">`);
+  w.oninput=()=>s.weight=w.value;
+  const r=$(`<input type="number" inputmode="numeric" placeholder="opak." value="${s.reps}">`);
+  r.oninput=()=>s.reps=r.value;
+  row.append(w,$(`<span class="unit">kg</span>`),r,$(`<span class="unit">×</span>`));
+  const rm=$(`<button class="srm" title="odebrat sérii">✕</button>`);
+  rm.onclick=()=>{en.sets.splice(si,1);if(!en.sets.length)en.sets.push({weight:'',reps:''});workoutScreen()};
+  row.append(rm);
+  return row;
+}
+function addExercise(){
+  const d=$(`<dialog><h3>Přidat cvik</h3><input id="exn" placeholder="Název cviku" autocomplete="off"><input id="ext" placeholder="Cíl (např. 3×10) – volitelné" autocomplete="off"><div class="drow"><button class="no" id="c">Zrušit</button><button class="ok" id="o">Přidat</button></div></dialog>`);
+  document.body.append(d);d.showModal();
+  d.querySelector('#c').onclick=()=>{d.close();d.remove()};
+  d.querySelector('#o').onclick=()=>{const n=d.querySelector('#exn').value.trim();if(!n)return;
+    draft.entries.push({exercise:n,target:d.querySelector('#ext').value.trim(),sets:[{weight:'',reps:''}]});
+    d.close();d.remove();workoutScreen()};
+}
+function saveWorkout(){
+  // odstran prazdne serie, nech jen cviky s aspon necim
+  draft.entries.forEach(e=>e.sets=e.sets.filter(s=>s.weight||s.reps));
+  draft.entries=draft.entries.filter(e=>e.sets.length);
+  if(!draft.entries.length){if(!confirm('Trénink je prázdný. Přesto uložit?')){workoutScreen();return}}
+  db.workouts.push(draft);db.workouts.sort((a,b)=>a.date.localeCompare(b.date));save(db);home();
+}
+
+// ---------- Render: Detail ----------
+function detail(id){
+  const w=db.workouts.find(x=>x.id===id);if(!w)return home();
+  const app=document.getElementById('app');app.innerHTML='';
+  app.append($(`<button class="back" id="bk">‹ Zpět</button>`));
+  app.append($(`<header><h1>${w.title}</h1></header>`));
+  app.append($(`<div class="muted" style="margin-bottom:1rem">${dayName(w.date)} ${fmtDate(w.date)}</div>`));
+  w.entries.forEach(e=>{
+    const c=$(`<div class="det-ex"><div class="dn">${e.exercise}</div></div>`);
+    const chips=$(`<div class="det-sets"></div>`);
+    e.sets.forEach(s=>chips.append($(`<span class="chip"><b>${s.weight||'–'}</b> kg × ${s.reps||'–'}</span>`)));
+    c.append(chips);
+    const hist=historyFor(e.exercise);
+    if(hist.length>1){
+      const mx=Math.max(...hist);
+      const prog=$(`<div class="prog"></div>`);
+      hist.slice(-12).forEach(v=>prog.append($(`<div class="b" style="height:${Math.round(v/mx*100)}%"></div>`)));
+      c.append($(`<div class="muted" style="margin-top:.6rem">Progrese max. váhy (${hist.length} tréninků, max ${mx} kg):</div>`));
+      c.append(prog);
+    }
+    app.append(c);
+  });
+  const del=$(`<button class="addex" style="color:var(--danger);border-color:var(--danger)">Smazat tento trénink</button>`);
+  del.onclick=()=>{if(confirm('Opravdu smazat tento trénink?')){db.workouts=db.workouts.filter(x=>x.id!==id);save(db);home()}};
+  app.append(del);
+  document.getElementById('bk').onclick=home;
+}
+
+// ---------- Data dialog ----------
+function dataDialog(){
+  const d=$(`<dialog><h3>Data & záloha</h3>
+    <p class="muted">Data jsou uložená jen v tomto prohlížeči. Exportuj si zálohu a přenes ji mezi zařízeními.</p>
+    <div class="drow" style="margin-top:1rem"><button class="ok" id="exp">⬇ Export JSON</button></div>
+    <div class="drow"><button class="no" id="imp">⬆ Import JSON</button></div>
+    <div class="drow" style="margin-top:1.3rem"><button class="no danger" id="wipe">Smazat všechna data</button></div>
+    <div class="drow" style="margin-top:1.3rem"><button class="no" id="cl">Zavřít</button></div></dialog>`);
+  document.body.append(d);d.showModal();
+  d.querySelector('#cl').onclick=()=>{d.close();d.remove()};
+  d.querySelector('#exp').onclick=()=>{
+    const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='gymlog-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  };
+  d.querySelector('#imp').onclick=()=>{
+    const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+    inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();
+      rd.onload=()=>{try{const data=JSON.parse(rd.result);if(!data.workouts)throw 0;
+        if(confirm('Nahradit současná data importovanými? ('+data.workouts.length+' tréninků)')){db=data;save(db);d.close();d.remove();home()}}
+        catch(e){alert('Neplatný soubor.')}};rd.readAsText(f)};
+    inp.click();
+  };
+  d.querySelector('#wipe').onclick=()=>{if(confirm('Smazat VŠECHNA data? Nevratné.')){db={workouts:[]};save(db);d.close();d.remove();home()}};
+}
+
+home();
+</script>
+</body>
+</html>
