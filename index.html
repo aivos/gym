@@ -253,7 +253,7 @@ async function stExchange(code){const r=await fetch("https://www.strava.com/oaut
   body:new URLSearchParams({client_id:ST.id(),client_secret:ST.sec(),code,grant_type:"authorization_code"})});
   if(!r.ok)throw new Error("Strava odmítla přihlášení ("+r.status+")");saveTok(await r.json())}
 function normA(a){const t=a.sport_type||a.type||"";return{id:String(a.id),name:String(a.name||""),sport_type:t,cat:cat(t),start_local:String(a.start_date_local||"").slice(0,19),
-  min:(+a.moving_time||0)/60,km:(+a.distance||0)/1000,sp:+a.average_speed||0,re:+a.suffer_score||0,w:a.device_watts||a.average_watts?+a.average_watts||0:0,hr:+a.average_heartrate||0,el:+a.total_elevation_gain||0}}
+  min:(+a.moving_time||0)/60,km:(+a.distance||0)/1000,sp:+a.average_speed||0,re:+a.suffer_score||0,w:a.device_watts||a.average_watts?+a.average_watts||0:0,hr:+a.average_heartrate||0,el:+a.total_elevation_gain||0,cal:+a.calories||0,kj:+a.kilojoules||0}}
 async function fetchActs(a,b){const k=a+b,c=stCache[k];if(c&&Date.now()-c.t<300000)return c.v;
   const at=await stToken(),after=Math.floor(parse(a).getTime()/1000)-86400,before=Math.floor(addD(parse(b),1).getTime()/1000)+86400;let out=[];
   for(let p=1;p<=3;p++){const r=await fetch(`https://www.strava.com/api/v3/athlete/activities?after=${after}&before=${before}&per_page=200&page=${p}`,{headers:{Authorization:"Bearer "+at}});
@@ -290,6 +290,8 @@ function match(dates,acts){const days={};dates.forEach(d=>days[d]={plan:[],act:[
   return days}
 const weekDates=()=>[...Array(7)].map((_,i)=>iso(addD(wk,i)));
 const status=(w,a,d,td)=>a||w.done?'<span class="st ok">✓ hotovo</span>':d<td?'<span class="st miss">nesplněno</span>':'<span class="st plan">plán</span>';
+const CALR={bike:10,run:12,swim:9,strength:6,other:8};
+const calOf=a=>(+a.cal||0)||Math.round(+a.kj||0)||Math.round((+a.min||0)*(CALR[a.cat]||8));
 
 function render(){
   $("tw").setAttribute("aria-pressed",view==="week");$("ta").setAttribute("aria-pressed",view==="all");
@@ -305,15 +307,19 @@ function render(){
 function renderWeek(){
   const end=addD(wk,6),td=iso(new Date());
   $("wk").innerHTML=`Týden ${dm(wk)} – ${dm(end)} ${end.getFullYear()}<small>Tréninkový plán</small>`;
-  const days=match(weekDates(),A),tot={},sum={p:0,a:0,n:0,ok:0};
+  const days=match(weekDates(),A),tot={},sum={p:0,a:0,n:0,ok:0},acts=[];
   Object.keys(SP).forEach(k=>tot[k]={p:0,a:0});
   Object.values(days).forEach(d=>{d.plan.forEach(p=>{if(tot[p.w.sport])tot[p.w.sport].p+=+p.w.dur||0;sum.p+=+p.w.dur||0;sum.n++;if(p.a||p.w.done)sum.ok++});
-    [...d.plan.filter(p=>p.a).map(p=>p.a),...d.act].forEach(a=>{tot[a.cat].a+=a.min;sum.a+=a.min})});
+    [...d.plan.filter(p=>p.a).map(p=>p.a),...d.act].forEach(a=>{tot[a.cat].a+=a.min;sum.a+=a.min;acts.push(a)})});
   $("tot").style.display=$("sports").style.display="";
   $("tot").innerHTML=`<div><b class="num">${hm(sum.p)}</b><span>plán (h)</span></div><div><b class="num s">${hm(sum.a)}</b><span>Strava (h)</span></div><div><b class="num">${sum.ok}/${sum.n}</b><span>splněno</span></div>`;
   const mx=Math.max(1,...Object.values(tot).map(t=>Math.max(t.p,t.a)));
   $("sports").innerHTML=Object.entries(tot).filter(([,t])=>t.p||t.a).map(([k,t])=>`<div class="sp"><span>${SP[k].n}</span><span class="bar"><i style="width:${t.p/mx*100}%"></i><b style="width:${t.a/mx*100}%"></b></span><span class="num">${hm(t.a)} / ${hm(t.p)}</span></div>`).join("");
-  $("days").innerHTML=(sum.n&&tok()?'<p class="dhint">Trénink přesuneš na jiný den přetažením (na mobilu podrž prst a táhni) nebo v jeho detailu.</p>':"")+Object.entries(days).map(([d,v],i)=>{const dt=parse(d);
+  let wkm=0,wel=0,wre=0,wkc=0,wsm=0;
+  acts.forEach(a=>{if(a.cat==="swim")wsm+=a.km*1000;else wkm+=a.km;wel+=a.el;wre+=a.re;wkc+=calOf(a)});
+  const stat=[wkm?["Vzdálenost",wkm.toFixed(1).replace(".",",")+" km"]:0,wsm?["Plavání",Math.round(wsm)+" m"]:0,wel>5?["Převýšení",Math.round(wel)+" m"]:0,wre?["Zátěž (RE)",String(Math.round(wre))]:0,wkc?["Kalorie","~"+Math.round(wkc).toLocaleString("cs-CZ")+" kcal"]:0].filter(Boolean);
+  const statsHTML=acts.length&&stat.length?`<div class="stats" style="margin-bottom:12px">${stat.map(([k,v])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div>`:"";
+  $("days").innerHTML=statsHTML+(sum.n&&tok()?'<p class="dhint">Trénink přesuneš na jiný den přetažením (na mobilu podrž prst a táhni) nebo v jeho detailu.</p>':"")+Object.entries(days).map(([d,v],i)=>{const dt=parse(d);
     const cards=v.plan.map(({w,a})=>{const ns=Array.isArray(w.log)?filled(w.log.flatMap(e=>e.sets||[])).length:0;
       const meta=[w.dur?hm(w.dur):"",w.dist?w.dist+" km":"",w.tss?w.tss+" TSS":"",ns?ns+" sérií zapsáno":""].filter(Boolean).join(" · ");
       return `<button class="card" data-id="${esc(w.id)}"><div class="ch">${icon(w.sport)}<span class="ct">${esc(w.title||SP[w.sport]?.n)}</span>${status(w,a,d,td)}</div>
