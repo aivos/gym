@@ -147,52 +147,39 @@
      "target": "3×6/noha",
      "sets": [
       {
-       "weight": "",
-       "reps": ""
+       "weight": "10",
+       "reps": "6"
       },
       {
-       "weight": "",
-       "reps": ""
+       "weight": "10",
+       "reps": "6"
       },
       {
-       "weight": "",
-       "reps": ""
+       "weight": "10",
+       "reps": "6"
       }
      ]
     },
     {
      "exercise": "Excentrický step-down z bedny",
      "target": "3×8/noha · 3 s dolů",
-     "sets": [
-      {
-       "weight": "",
-       "reps": ""
-      },
-      {
-       "weight": "",
-       "reps": ""
-      },
-      {
-       "weight": "",
-       "reps": ""
-      }
-     ]
+     "sets": []
     },
     {
      "exercise": "Výpony na jedné noze",
      "target": "3×12/noha",
      "sets": [
       {
-       "weight": "",
-       "reps": ""
+       "weight": "16",
+       "reps": "12"
       },
       {
-       "weight": "",
-       "reps": ""
+       "weight": "12",
+       "reps": "12"
       },
       {
-       "weight": "",
-       "reps": ""
+       "weight": "12",
+       "reps": "12"
       }
      ]
     },
@@ -201,16 +188,16 @@
      "target": "3×10/strana",
      "sets": [
       {
-       "weight": "",
-       "reps": ""
+       "weight": "6",
+       "reps": "10"
       },
       {
-       "weight": "",
-       "reps": ""
+       "weight": "9",
+       "reps": "10"
       },
       {
-       "weight": "",
-       "reps": ""
+       "weight": "9",
+       "reps": "10"
       }
      ]
     },
@@ -219,16 +206,16 @@
      "target": "3×8",
      "sets": [
       {
-       "weight": "",
-       "reps": ""
+       "weight": "0",
+       "reps": "8"
       },
       {
-       "weight": "",
-       "reps": ""
+       "weight": "0",
+       "reps": "8"
       },
       {
-       "weight": "",
-       "reps": ""
+       "weight": "0",
+       "reps": "8"
       }
      ]
     }
