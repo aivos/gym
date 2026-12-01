@@ -100,7 +100,140 @@
      "z": 2
     }
    ],
-   "title": "Posilovna A – síla nohou + seběhy"
+   "title": "Posilovna A – síla nohou + seběhy",
+   "log": [
+    {
+     "exercise": "Zadní/goblet dřep",
+     "target": "4×5",
+     "sets": [
+      {
+       "weight": "35",
+       "reps": "5"
+      },
+      {
+       "weight": "35",
+       "reps": "5"
+      },
+      {
+       "weight": "35",
+       "reps": "5"
+      },
+      {
+       "weight": "35",
+       "reps": "5"
+      }
+     ]
+    },
+    {
+     "exercise": "Rumunský mrtvý tah",
+     "target": "3×6",
+     "sets": [
+      {
+       "weight": "32",
+       "reps": "6"
+      },
+      {
+       "weight": "32",
+       "reps": "6"
+      },
+      {
+       "weight": "32",
+       "reps": "6"
+      }
+     ]
+    },
+    {
+     "exercise": "Bulharský dřep",
+     "target": "3×6/noha",
+     "sets": [
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      }
+     ]
+    },
+    {
+     "exercise": "Excentrický step-down z bedny",
+     "target": "3×8/noha · 3 s dolů",
+     "sets": [
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      }
+     ]
+    },
+    {
+     "exercise": "Výpony na jedné noze",
+     "target": "3×12/noha",
+     "sets": [
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      }
+     ]
+    },
+    {
+     "exercise": "Pallof press",
+     "target": "3×10/strana",
+     "sets": [
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      }
+     ]
+    },
+    {
+     "exercise": "Dead bug",
+     "target": "3×8",
+     "sets": [
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      }
+     ]
+    }
+   ],
+   "done": true
   },
   {
    "id": "w20261202a",
