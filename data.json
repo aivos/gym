@@ -22,7 +22,7 @@
   {
    "id": "w20261130a",
    "date": "2026-11-30",
-   "desc": "Prohozeno s posilovnou (logistika).\nVolně v Z2, kadence 80+.",
+   "desc": "Běh = nejslabší disciplína, proto 2× týdně.\n7 km Z2 6:15–6:40/km\nProhozeno se Silovnou A (logistika).",
    "dist": 7,
    "dur": 45,
    "order": 1,
@@ -44,7 +44,7 @@
      "z": 1
     }
    ],
-   "title": "Běh 7 km volně"
+   "title": "Běh 7 km (priorita)"
   },
   {
    "id": "w20261201a",
@@ -100,7 +100,7 @@
      "z": 2
     }
    ],
-   "title": "Posilovna A – síla nohou + seběhy",
+   "title": "Silovna A – dřep + core (hotel)",
    "log": [
     {
      "exercise": "Zadní/goblet dřep",
@@ -224,196 +224,849 @@
    "note": "Excentrický step-down z bedny - vynecháno, není bedna ani žádná jiná tvrdá podložka.\n\nRumunský deadlift s jednoručkama.\n\nŽádní dřep na multipresu. Cvičení v hotelovém fotku kde byly omezené stroje.\n"
   },
   {
-   "id": "w20261202a",
+   "id": "f1t1st",
    "date": "2026-12-02",
-   "desc": "Trenažér (Direto). Řiď se watty, ne tepem.\nTempo úseky mají být „pracovní, ale pod kontrolou“.",
-   "dur": 65,
-   "order": 1,
    "sport": "bike",
+   "title": "Kolo Z2 udržovací 55 min",
+   "dur": 55,
+   "order": 1,
    "steps": [
     {
      "d": 10,
-     "t": "rozjetí",
-     "z": 1
+     "z": 1,
+     "t": "rozjetí"
     },
     {
-     "d": 10,
-     "t": "165–185 W",
-     "z": 2
-    },
-    {
-     "d": 8,
-     "t": "tempo 210–225 W, kadence 88–92",
-     "z": 3
-    },
-    {
-     "d": 4,
-     "t": "volně",
-     "z": 1
-    },
-    {
-     "d": 8,
-     "t": "tempo 210–225 W",
-     "z": 3
-    },
-    {
-     "d": 4,
-     "t": "volně",
-     "z": 1
-    },
-    {
-     "d": 8,
-     "t": "tempo 210–225 W",
-     "z": 3
-    },
-    {
-     "d": 8,
-     "t": "165–185 W",
-     "z": 2
+     "d": 40,
+     "z": 2,
+     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
     },
     {
      "d": 5,
-     "t": "vyjetí",
-     "z": 1
+     "z": 1,
+     "t": "vyjetí"
     }
    ],
-   "title": "ROUVY – Z2 + 3×8′ tempo"
+   "desc": "ROUVY nebo venku – 55 min Z2 pod LT1 (~165–180 W), kadence 90+.\nZákladní vytrvalost."
   },
   {
-   "id": "w20261203a",
-   "date": "2026-12-04",
-   "desc": "Celkem cca 1 800 m.\nNa 200kách drž stejné tempo – poslední nesmí být pomalejší než první.",
-   "dist": 1.8,
-   "dur": 50,
-   "order": 1,
-   "sport": "swim",
-   "steps": [
-    {
-     "d": 8,
-     "t": "300 m rozplavání",
-     "z": 1
-    },
-    {
-     "d": 12,
-     "t": "6×50 m technická cvičení (catch-up, jednoruč)",
-     "z": 2
-    },
-    {
-     "d": 22,
-     "t": "4×200 m @ 2:15/100 m, pauza 30 s",
-     "z": 3
-    },
-    {
-     "d": 8,
-     "t": "300 m vyplavání",
-     "z": 1
-    }
-   ],
-   "title": "Plavání 1 800 m – technika + 4×200"
-  },
-  {
-   "id": "w20261203b",
+   "id": "f1t1ct",
    "date": "2026-12-03",
-   "desc": "Přítahy kladky nebo shyby 4×6\nTlak jednoruč s jednoručkou 3×8\nVeslování v předklonu 3×8\nFace pull 3×15, vnější rotace s gumou 2×15 (ramena na plavání)\nHip thrust 3×8\nBoční plank 3×30 s, Copenhagen plank 2×20 s\n\nNohy jen lehce – v sobotu jdeš do hor.",
-   "dur": 45,
+   "sport": "strength",
+   "title": "Silovna B – zadní řetězec + core",
+   "dur": 55,
+   "order": 1,
    "exercises": [
     {
-     "n": "Přítahy / veslování (nebo shyby)",
-     "t": "4×6"
-    },
-    {
-     "n": "Tlak jednoruč s jednoručkou",
+     "n": "Mrtvý tah",
      "t": "3×8"
     },
     {
-     "n": "Veslování v předklonu",
-     "t": "3×8"
-    },
-    {
-     "n": "Vnější rotace + face pull (guma)",
-     "t": "3×15"
+     "n": "Bulharský dřep",
+     "t": "3×8/noha"
     },
     {
      "n": "Hip thrust",
-     "t": "3×8"
+     "t": "3×12"
+    },
+    {
+     "n": "Nordic hamstring (asistovaný)",
+     "t": "3×6"
     },
     {
      "n": "Side plank",
      "t": "3×30s/strana"
     },
     {
-     "n": "Copenhagen plank",
-     "t": "2×20s/strana"
+     "n": "Balanc na jedné noze",
+     "t": "3×30s/noha"
     }
    ],
-   "order": 2,
-   "sport": "strength",
-   "steps": [
-    {
-     "d": 8,
-     "t": "zahřátí, lopatky",
-     "z": 1
-    },
-    {
-     "d": 30,
-     "t": "silová část",
-     "z": 2
-    },
-    {
-     "d": 7,
-     "t": "stabilita, protažení",
-     "z": 1
-    }
-   ],
-   "title": "Posilovna B – horní tělo + stabilita"
-  },
-  {
-   "id": "w20261205a",
-   "date": "2026-12-05",
-   "desc": "Beskydy podle sněhu – skialp nebo túra.\nNahoru klidně v Z2, dolů vědomě technicky – seběhy jsou tvoje slabina na Sedmičku.\nJídlo a pití s sebou.",
-   "dur": 165,
-   "order": 1,
-   "sport": "other",
-   "steps": [
-    {
-     "d": 165,
-     "t": "výstupy Z2 (TF do 145), sestupy technicky",
-     "z": 2
-    }
-   ],
-   "title": "Hory – skialp nebo túra 2,5–3 h"
-  },
-  {
-   "id": "w20261206a",
-   "date": "2026-12-06",
-   "desc": "Volný běh po rovině, kadence 80+.\nRovinky svižně, ale uvolněně – žádný sprint.",
-   "dist": 8,
-   "dur": 52,
-   "order": 1,
-   "sport": "run",
    "steps": [
     {
      "d": 10,
-     "t": "rozklus",
-     "z": 1
+     "z": 1,
+     "t": "zahřátí"
     },
     {
-     "d": 33,
-     "t": "volně, TF 120–148",
-     "z": 2
+     "d": 35,
+     "z": 3,
+     "t": "silová část"
     },
     {
-     "d": 4,
-     "t": "4× 20 s rovinky, mezi nimi volně",
-     "z": 5
+     "d": 10,
+     "z": 2,
+     "t": "core + balanc"
+    }
+   ],
+   "desc": "Zadní řetězec + core, side plank proti ITB, balanc na kotník a kyčle.\n\nTýden 2: přidat váhu, stále s rezervou (~70 %). Technika před vahou."
+  },
+  {
+   "id": "f1t1pa",
+   "date": "2026-12-04",
+   "order": 1,
+   "sport": "swim",
+   "title": "Plavání udržovací 1 500–2 000 m",
+   "dur": 45,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozplavání"
+    },
+    {
+     "d": 15,
+     "z": 2,
+     "t": "technika – rotace, catch"
+    },
+    {
+     "d": 12,
+     "z": 3,
+     "t": "4–6× 100 m svižně"
+    },
+    {
+     "d": 8,
+     "z": 1,
+     "t": "vyplavání"
+    }
+   ],
+   "desc": "Rozplavání + technika (rotace, catch) + 4–6× 100 m svižně.\nUdržovací – celková kondice, šetři ramena."
+  },
+  {
+   "id": "f1t1so",
+   "date": "2026-12-05",
+   "sport": "bike",
+   "title": "Kolo Z2 delší 80 min",
+   "dur": 80,
+   "order": 1,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozjetí"
+    },
+    {
+     "d": 65,
+     "z": 2,
+     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
     },
     {
      "d": 5,
-     "t": "vyklus",
-     "z": 1
+     "z": 1,
+     "t": "vyjetí"
     }
    ],
-   "title": "Běh 8 km volně + rovinky"
+   "desc": "80 min Z2 (ROUVY nebo venku podle počasí), kadence 90+.\nPo dojetí HNED brick běh (přechod do 5 min)."
+  },
+  {
+   "id": "f1t1sob",
+   "date": "2026-12-05",
+   "sport": "run",
+   "title": "Brick běh 3 km",
+   "dur": 21,
+   "dist": 3,
+   "order": 2,
+   "steps": [
+    {
+     "d": 21,
+     "z": 2,
+     "t": "lehce hned po kole, kadence 80+"
+    }
+   ],
+   "desc": "3 km lehce HNED po kole – běh na unavených nohách.\nKlíč pro triatlon i Šamorín."
+  },
+  {
+   "id": "f1t2po",
+   "date": "2026-12-07",
+   "sport": "strength",
+   "title": "Silovna A – dřep + core",
+   "dur": 60,
+   "order": 1,
+   "exercises": [
+    {
+     "n": "Zadní/goblet dřep",
+     "t": "3×10"
+    },
+    {
+     "n": "Rumunský mrtvý tah",
+     "t": "3×10"
+    },
+    {
+     "n": "Výpady vzad",
+     "t": "3×8/noha"
+    },
+    {
+     "n": "Hip thrust",
+     "t": "3×12"
+    },
+    {
+     "n": "Pallof press",
+     "t": "3×10/strana"
+    },
+    {
+     "n": "Výpony na jedné noze",
+     "t": "3×12/noha"
+    }
+   ],
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "zahřátí + mobilita"
+    },
+    {
+     "d": 40,
+     "z": 3,
+     "t": "silová část"
+    },
+    {
+     "d": 10,
+     "z": 2,
+     "t": "core"
+    }
+   ],
+   "desc": "Dřep-dominantní + core.\n\nTýden 3: přidat + pomalá excentrická fáze (3–4 s dolů) u dřepu a výpadů – příprava na klesání (Sedmička)."
+  },
+  {
+   "id": "f1t2ut",
+   "date": "2026-12-08",
+   "sport": "run",
+   "title": "Běh 8 km (priorita)",
+   "dur": 50,
+   "dist": 8,
+   "order": 1,
+   "steps": [
+    {
+     "d": 13,
+     "z": 1,
+     "t": "2 km rozklus"
+    },
+    {
+     "d": 24,
+     "z": 3,
+     "t": "4 km @ 6:00/km"
+    },
+    {
+     "d": 13,
+     "z": 1,
+     "t": "2 km vyklus"
+    }
+   ],
+   "desc": "Běh = nejslabší disciplína, proto 2× týdně.\n2 km rozklus + 4 km @ 6:00/km + 2 km vyklus\nKadence 80+, kotník sledovat."
+  },
+  {
+   "id": "f1t2st",
+   "date": "2026-12-09",
+   "sport": "bike",
+   "title": "Kolo Z2 udržovací 60 min",
+   "dur": 60,
+   "order": 1,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozjetí"
+    },
+    {
+     "d": 45,
+     "z": 2,
+     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
+    },
+    {
+     "d": 5,
+     "z": 1,
+     "t": "vyjetí"
+    }
+   ],
+   "desc": "ROUVY nebo venku – 60 min Z2 pod LT1 (~165–180 W), kadence 90+.\nZákladní vytrvalost."
+  },
+  {
+   "id": "f1t2ct",
+   "date": "2026-12-10",
+   "sport": "strength",
+   "title": "Silovna B – zadní řetězec + core",
+   "dur": 55,
+   "order": 1,
+   "exercises": [
+    {
+     "n": "Mrtvý tah",
+     "t": "3×8"
+    },
+    {
+     "n": "Bulharský dřep",
+     "t": "3×8/noha"
+    },
+    {
+     "n": "Hip thrust",
+     "t": "3×12"
+    },
+    {
+     "n": "Nordic hamstring (asistovaný)",
+     "t": "3×6"
+    },
+    {
+     "n": "Side plank",
+     "t": "3×30s/strana"
+    },
+    {
+     "n": "Balanc na jedné noze",
+     "t": "3×30s/noha"
+    }
+   ],
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "zahřátí"
+    },
+    {
+     "d": 35,
+     "z": 3,
+     "t": "silová část"
+    },
+    {
+     "d": 10,
+     "z": 2,
+     "t": "core + balanc"
+    }
+   ],
+   "desc": "Zadní řetězec + core, side plank proti ITB, balanc na kotník a kyčle.\n\nTýden 3: přidat + pomalá excentrická fáze (3–4 s dolů) u dřepu a výpadů – příprava na klesání (Sedmička)."
+  },
+  {
+   "id": "f1t2pa",
+   "date": "2026-12-11",
+   "order": 1,
+   "sport": "swim",
+   "title": "Plavání udržovací 1 500–2 000 m",
+   "dur": 45,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozplavání"
+    },
+    {
+     "d": 15,
+     "z": 2,
+     "t": "technika – rotace, catch"
+    },
+    {
+     "d": 12,
+     "z": 3,
+     "t": "4–6× 100 m svižně"
+    },
+    {
+     "d": 8,
+     "z": 1,
+     "t": "vyplavání"
+    }
+   ],
+   "desc": "Rozplavání + technika (rotace, catch) + 4–6× 100 m svižně.\nUdržovací – celková kondice, šetři ramena."
+  },
+  {
+   "id": "f1t2so",
+   "date": "2026-12-12",
+   "sport": "bike",
+   "title": "Kolo Z2 delší 85 min",
+   "dur": 85,
+   "order": 1,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozjetí"
+    },
+    {
+     "d": 70,
+     "z": 2,
+     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
+    },
+    {
+     "d": 5,
+     "z": 1,
+     "t": "vyjetí"
+    }
+   ],
+   "desc": "85 min Z2 (ROUVY nebo venku podle počasí), kadence 90+.\nPo dojetí HNED brick běh (přechod do 5 min)."
+  },
+  {
+   "id": "f1t2sob",
+   "date": "2026-12-12",
+   "sport": "run",
+   "title": "Brick běh 4 km",
+   "dur": 28,
+   "dist": 4,
+   "order": 2,
+   "steps": [
+    {
+     "d": 28,
+     "z": 2,
+     "t": "lehce hned po kole, kadence 80+"
+    }
+   ],
+   "desc": "4 km lehce HNED po kole – běh na unavených nohách.\nKlíč pro triatlon i Šamorín."
+  },
+  {
+   "id": "f1t3po",
+   "date": "2026-12-14",
+   "sport": "strength",
+   "title": "Silovna A – dřep + core",
+   "dur": 60,
+   "order": 1,
+   "exercises": [
+    {
+     "n": "Zadní/goblet dřep",
+     "t": "3×10"
+    },
+    {
+     "n": "Rumunský mrtvý tah",
+     "t": "3×10"
+    },
+    {
+     "n": "Výpady vzad",
+     "t": "3×8/noha"
+    },
+    {
+     "n": "Hip thrust",
+     "t": "3×12"
+    },
+    {
+     "n": "Pallof press",
+     "t": "3×10/strana"
+    },
+    {
+     "n": "Výpony na jedné noze",
+     "t": "3×12/noha"
+    }
+   ],
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "zahřátí + mobilita"
+    },
+    {
+     "d": 40,
+     "z": 3,
+     "t": "silová část"
+    },
+    {
+     "d": 10,
+     "z": 2,
+     "t": "core"
+    }
+   ],
+   "desc": "Dřep-dominantní + core.\n\nTýden 4: peak fáze 1 – nejtěžší váhy bloku, pořád čistě. U hlavních cviků klidně 3–6 opakování."
+  },
+  {
+   "id": "f1t3ut",
+   "date": "2026-12-15",
+   "sport": "run",
+   "title": "Běh 9 km (priorita)",
+   "dur": 57,
+   "dist": 9,
+   "order": 1,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozklus"
+    },
+    {
+     "d": 42,
+     "z": 2,
+     "t": "Z2 6:10–6:35/km"
+    },
+    {
+     "d": 5,
+     "z": 1,
+     "t": "vyklus"
+    }
+   ],
+   "desc": "Běh = nejslabší disciplína, proto 2× týdně.\n9 km Z2 6:10–6:35/km – nejdelší v bloku\nKadence 80+, kotník sledovat."
+  },
+  {
+   "id": "f1t3st",
+   "date": "2026-12-16",
+   "sport": "bike",
+   "title": "Kolo Z2 udržovací 60 min",
+   "dur": 60,
+   "order": 1,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozjetí"
+    },
+    {
+     "d": 45,
+     "z": 2,
+     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
+    },
+    {
+     "d": 5,
+     "z": 1,
+     "t": "vyjetí"
+    }
+   ],
+   "desc": "ROUVY nebo venku – 60 min Z2 pod LT1 (~165–180 W), kadence 90+.\nZákladní vytrvalost."
+  },
+  {
+   "id": "f1t3ct",
+   "date": "2026-12-17",
+   "sport": "strength",
+   "title": "Silovna B – zadní řetězec + core",
+   "dur": 55,
+   "order": 1,
+   "exercises": [
+    {
+     "n": "Mrtvý tah",
+     "t": "3×8"
+    },
+    {
+     "n": "Bulharský dřep",
+     "t": "3×8/noha"
+    },
+    {
+     "n": "Hip thrust",
+     "t": "3×12"
+    },
+    {
+     "n": "Nordic hamstring (asistovaný)",
+     "t": "3×6"
+    },
+    {
+     "n": "Side plank",
+     "t": "3×30s/strana"
+    },
+    {
+     "n": "Balanc na jedné noze",
+     "t": "3×30s/noha"
+    }
+   ],
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "zahřátí"
+    },
+    {
+     "d": 35,
+     "z": 3,
+     "t": "silová část"
+    },
+    {
+     "d": 10,
+     "z": 2,
+     "t": "core + balanc"
+    }
+   ],
+   "desc": "Zadní řetězec + core, side plank proti ITB, balanc na kotník a kyčle.\n\nTýden 4: peak fáze 1 – nejtěžší váhy bloku, pořád čistě. U hlavních cviků klidně 3–6 opakování."
+  },
+  {
+   "id": "f1t3pa",
+   "date": "2026-12-18",
+   "order": 1,
+   "sport": "swim",
+   "title": "Plavání udržovací 1 500–2 000 m",
+   "dur": 45,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozplavání"
+    },
+    {
+     "d": 15,
+     "z": 2,
+     "t": "technika – rotace, catch"
+    },
+    {
+     "d": 12,
+     "z": 3,
+     "t": "4–6× 100 m svižně"
+    },
+    {
+     "d": 8,
+     "z": 1,
+     "t": "vyplavání"
+    }
+   ],
+   "desc": "Rozplavání + technika (rotace, catch) + 4–6× 100 m svižně.\nUdržovací – celková kondice, šetři ramena."
+  },
+  {
+   "id": "f1t3so",
+   "date": "2026-12-19",
+   "sport": "bike",
+   "title": "Kolo Z2 delší 90 min",
+   "dur": 90,
+   "order": 1,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozjetí"
+    },
+    {
+     "d": 75,
+     "z": 2,
+     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
+    },
+    {
+     "d": 5,
+     "z": 1,
+     "t": "vyjetí"
+    }
+   ],
+   "desc": "90 min Z2 (ROUVY nebo venku podle počasí), kadence 90+.\nPo dojetí HNED brick běh (přechod do 5 min)."
+  },
+  {
+   "id": "f1t3sob",
+   "date": "2026-12-19",
+   "sport": "run",
+   "title": "Brick běh 4 km",
+   "dur": 28,
+   "dist": 4,
+   "order": 2,
+   "steps": [
+    {
+     "d": 28,
+     "z": 2,
+     "t": "lehce hned po kole, kadence 80+"
+    }
+   ],
+   "desc": "4 km lehce HNED po kole – běh na unavených nohách.\nKlíč pro triatlon i Šamorín."
+  },
+  {
+   "id": "f1t4po",
+   "date": "2026-12-21",
+   "sport": "strength",
+   "title": "Silovna A – dřep + core",
+   "dur": 60,
+   "order": 1,
+   "exercises": [
+    {
+     "n": "Zadní/goblet dřep",
+     "t": "3×10"
+    },
+    {
+     "n": "Rumunský mrtvý tah",
+     "t": "3×10"
+    },
+    {
+     "n": "Výpady vzad",
+     "t": "3×8/noha"
+    },
+    {
+     "n": "Hip thrust",
+     "t": "3×12"
+    },
+    {
+     "n": "Pallof press",
+     "t": "3×10/strana"
+    },
+    {
+     "n": "Výpony na jedné noze",
+     "t": "3×12/noha"
+    }
+   ],
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "zahřátí + mobilita"
+    },
+    {
+     "d": 40,
+     "z": 3,
+     "t": "silová část"
+    },
+    {
+     "d": 10,
+     "z": 2,
+     "t": "core"
+    }
+   ],
+   "desc": "Dřep-dominantní + core.\n\nTýden 5: mírný deload před svátky – jen 2 série, intenzitu udržet."
+  },
+  {
+   "id": "f1t4ut",
+   "date": "2026-12-22",
+   "sport": "run",
+   "title": "Běh 6 km (priorita)",
+   "dur": 39,
+   "dist": 6,
+   "order": 1,
+   "steps": [
+    {
+     "d": 8,
+     "z": 1,
+     "t": "rozklus"
+    },
+    {
+     "d": 28,
+     "z": 2,
+     "t": "volně 6:30/km"
+    },
+    {
+     "d": 3,
+     "z": 1,
+     "t": "vyklus"
+    }
+   ],
+   "desc": "Běh = nejslabší disciplína, proto 2× týdně.\n6 km volně 6:30/km (deload)\nKadence 80+, kotník sledovat."
+  },
+  {
+   "id": "f1t4st",
+   "date": "2026-12-23",
+   "sport": "bike",
+   "title": "Kolo Z2 udržovací 45 min",
+   "dur": 45,
+   "order": 1,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozjetí"
+    },
+    {
+     "d": 30,
+     "z": 2,
+     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
+    },
+    {
+     "d": 5,
+     "z": 1,
+     "t": "vyjetí"
+    }
+   ],
+   "desc": "ROUVY nebo venku – 45 min Z2 pod LT1 (~165–180 W), kadence 90+.\nZákladní vytrvalost."
+  },
+  {
+   "id": "f1t4ct",
+   "date": "2026-12-24",
+   "sport": "strength",
+   "title": "Silovna B – zadní řetězec + core",
+   "dur": 55,
+   "order": 1,
+   "exercises": [
+    {
+     "n": "Mrtvý tah",
+     "t": "3×8"
+    },
+    {
+     "n": "Bulharský dřep",
+     "t": "3×8/noha"
+    },
+    {
+     "n": "Hip thrust",
+     "t": "3×12"
+    },
+    {
+     "n": "Nordic hamstring (asistovaný)",
+     "t": "3×6"
+    },
+    {
+     "n": "Side plank",
+     "t": "3×30s/strana"
+    },
+    {
+     "n": "Balanc na jedné noze",
+     "t": "3×30s/noha"
+    }
+   ],
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "zahřátí"
+    },
+    {
+     "d": 35,
+     "z": 3,
+     "t": "silová část"
+    },
+    {
+     "d": 10,
+     "z": 2,
+     "t": "core + balanc"
+    }
+   ],
+   "desc": "Zadní řetězec + core, side plank proti ITB, balanc na kotník a kyčle.\n\nTýden 5: mírný deload před svátky – jen 2 série, intenzitu udržet."
+  },
+  {
+   "id": "f1t4pa",
+   "date": "2026-12-25",
+   "order": 1,
+   "sport": "swim",
+   "title": "Plavání udržovací 1 500–2 000 m",
+   "dur": 45,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozplavání"
+    },
+    {
+     "d": 15,
+     "z": 2,
+     "t": "technika – rotace, catch"
+    },
+    {
+     "d": 12,
+     "z": 3,
+     "t": "4–6× 100 m svižně"
+    },
+    {
+     "d": 8,
+     "z": 1,
+     "t": "vyplavání"
+    }
+   ],
+   "desc": "Rozplavání + technika (rotace, catch) + 4–6× 100 m svižně.\nUdržovací – celková kondice, šetři ramena."
+  },
+  {
+   "id": "f1t4so",
+   "date": "2026-12-26",
+   "sport": "bike",
+   "title": "Kolo Z2 delší 70 min",
+   "dur": 70,
+   "order": 1,
+   "steps": [
+    {
+     "d": 10,
+     "z": 1,
+     "t": "rozjetí"
+    },
+    {
+     "d": 55,
+     "z": 2,
+     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
+    },
+    {
+     "d": 5,
+     "z": 1,
+     "t": "vyjetí"
+    }
+   ],
+   "desc": "70 min Z2 (ROUVY nebo venku podle počasí), kadence 90+.\nPo dojetí HNED brick běh (přechod do 5 min)."
+  },
+  {
+   "id": "f1t4sob",
+   "date": "2026-12-26",
+   "sport": "run",
+   "title": "Brick běh 3 km",
+   "dur": 21,
+   "dist": 3,
+   "order": 2,
+   "steps": [
+    {
+     "d": 21,
+     "z": 2,
+     "t": "lehce hned po kole, kadence 80+"
+    }
+   ],
+   "desc": "3 km lehce HNED po kole – běh na unavených nohách.\nKlíč pro triatlon i Šamorín."
   }
  ]
 }
