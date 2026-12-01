@@ -4,7 +4,19 @@
   "ftp": 255,
   "lthrBike": 163,
   "lthrRun": 170,
-  "weight": 84
+  "weight": 84,
+  "hrBike": [
+   111,
+   141,
+   153,
+   164
+  ],
+  "hrRun": [
+   120,
+   149,
+   160,
+   171
+  ]
  },
  "workouts": [
   {
