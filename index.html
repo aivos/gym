@@ -100,6 +100,11 @@ footer>div>div{margin-top:4px}
 .tzr span:last-child{color:var(--mute);text-align:right}
 .leg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.cmp{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.cmp .n{font-family:"Barlow Condensed",sans-serif;font-weight:600;white-space:nowrap;text-align:right;font-size:15px}
+.bar2{position:relative;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar2 b{position:absolute;inset:0 auto 0 0;border-radius:6px}
+h2.sec{font-size:20px;margin:18px 0 2px}
 /* sheet */
 .ov{position:fixed;inset:0;background:rgba(5,9,12,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .ov.open{display:flex}
@@ -168,7 +173,7 @@ textarea{min-height:90px;resize:vertical}
     <h1 id="wk">Tréninkový plán<small>načítám týden…</small></h1>
     <div class="nav"><button class="nb" id="gear" aria-label="Nastavení">⚙</button><button class="nb" id="prev" aria-label="Předchozí týden">‹</button><button class="nb" id="today">Dnes</button><button class="nb" id="next" aria-label="Další týden">›</button></div>
   </div>
-  <div class="tabs"><button class="tab" id="tw" aria-pressed="true">Týden</button><button class="tab" id="ta" aria-pressed="false">Vše naplánované</button></div>
+  <div class="tabs"><button class="tab" id="tw" aria-pressed="true">Týden</button><button class="tab" id="ta" aria-pressed="false">Vše naplánované</button><button class="tab" id="ts" aria-pressed="false">Přehled</button></div>
   <div class="tot" id="tot"></div>
   <div class="sports" id="sports"></div>
   <div class="conn" id="conn"><i class="dot"></i><span>Strava: připojuji…</span></div>
@@ -277,12 +282,12 @@ async function loadStrava(all){if(!ST.id()||!ST.rt()){stState="off";stravaMsg="S
 /* ---------- state & routing ---------- */
 let wk=monday(new Date()),view="week",open=null,suppress=false;
 const ath=()=>DATA.athlete||{};
-const readHash=()=>{const h=location.hash;if(h==="#vse"){view="all";return}view="week";const m=h.match(/^#w(\d{4}-\d\d-\d\d)$/);if(m)wk=monday(parse(m[1]))};
-readHash();addEventListener("hashchange",()=>{readHash();render();loadStrava(view==="all")});
-const setHash=()=>history.replaceState(null,"",view==="all"?"#vse":"#w"+iso(wk));
+const readHash=()=>{const h=location.hash;if(h==="#vse"){view="all";return}if(h==="#prehled"){view="stats";return}view="week";const m=h.match(/^#w(\d{4}-\d\d-\d\d)$/);if(m)wk=monday(parse(m[1]))};
+readHash();addEventListener("hashchange",()=>{readHash();render();loadStrava(view!=="week")});
+const setHash=()=>history.replaceState(null,"",view==="all"?"#vse":view==="stats"?"#prehled":"#w"+iso(wk));
 const go=d=>{wk=d;view="week";setHash();A=[];render();loadStrava(false);scrollTo(0,0)};
 $("prev").onclick=()=>go(addD(wk,-7));$("next").onclick=()=>go(addD(wk,7));$("today").onclick=()=>go(monday(new Date()));
-$("tw").onclick=()=>{view="week";setHash();render()};$("ta").onclick=()=>{view="all";setHash();render();loadStrava(true)};
+$("tw").onclick=()=>{view="week";setHash();render()};$("ta").onclick=()=>{view="all";setHash();render();loadStrava(true)};$("ts").onclick=()=>{view="stats";setHash();render();loadStrava(true)};
 
 function match(dates,acts){const days={};dates.forEach(d=>days[d]={plan:[],act:[]});
   W().filter(w=>days[w.date]).sort((a,b)=>(a.order||0)-(b.order||0)).forEach(w=>days[w.date].plan.push({w,a:null}));
@@ -292,9 +297,26 @@ const weekDates=()=>[...Array(7)].map((_,i)=>iso(addD(wk,i)));
 const status=(w,a,d,td)=>a||w.done?'<span class="st ok">✓ hotovo</span>':d<td?'<span class="st miss">nesplněno</span>':'<span class="st plan">plán</span>';
 const CALR={bike:10,run:12,swim:9,strength:6,other:8};
 const calOf=a=>(+a.cal||0)||Math.round(+a.kj||0)||Math.round((+a.min||0)*(CALR[a.cat]||8));
+/* ---------- ZWO export pro ROUVY ---------- */
+const ZPWR=[0,0.50,0.65,0.83,0.98,1.13,1.35]; // cílový výkon jako podíl FTP podle zóny
+function zwoXML(w){const ftp=ath().ftp||255,steps=(w.steps||[]).filter(s=>+s.d>0);
+  const body=steps.map(s=>{const z=Math.min(6,Math.max(1,+s.z||1)),dur=Math.round((+s.d||0)*60),p=ZPWR[z].toFixed(2);
+    return `    <SteadyState Duration="${dur}" Power="${p}">${s.t?`<textevent timeoffset="0" message="${esc(String(s.t).slice(0,80))}"/>`:""}</SteadyState>`}).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Claude Coach</author>
+  <name>${esc(w.title||"Trénink")}</name>
+  <description>${esc(String(w.desc||"").replace(/\s+/g," ").slice(0,300))} (FTP ${ftp} W)</description>
+  <sportType>bike</sportType>
+  <workout>
+${body}
+  </workout>
+</workout_file>`}
+function slug(s){return nrm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"trenink"}
+function dl(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 
 function render(){
-  $("tw").setAttribute("aria-pressed",view==="week");$("ta").setAttribute("aria-pressed",view==="all");
+  $("tw").setAttribute("aria-pressed",view==="week");$("ta").setAttribute("aria-pressed",view==="all");$("ts").setAttribute("aria-pressed",view==="stats");
   document.querySelector(".nav").style.visibility=view==="week"?"visible":"hidden";
   const c=$("conn");c.className="conn"+(stState==="ok"?" on":"");c.innerHTML='<i class="dot"></i><span></span>';c.querySelector("span").textContent=stravaMsg||"Strava: načítám…";
   $("leg").innerHTML=ZN.slice(1).map((n,i)=>`<span><i style="background:${ZC[i+1]}"></i>${esc(n)}</span>`).join("");
@@ -302,7 +324,7 @@ function render(){
   if(!saving)setSync();
   if(!loaded){$("days").innerHTML='<div class="empty">Načítám plán…</div>';return}
   if(loadErr){$("days").innerHTML=`<div class="empty"><b>${esc(loadErr)}</b><br>Zkontroluj připojení a obnov stránku.</div>`;return}
-  view==="all"?renderAll():renderWeek()}
+  view==="all"?renderAll():view==="stats"?renderStats():renderWeek()}
 
 function renderWeek(){
   const end=addD(wk,6),td=iso(new Date());
@@ -341,8 +363,29 @@ function renderAll(){
       return `<button class="lr" data-id="${esc(w.id)}"><span class="d">${DN[(dt.getDay()+6)%7]} ${dm(dt)}</span>${icon(w.sport)}<span class="t">${esc(w.title||SP[w.sport]?.n)}<small>${esc([w.dur?hm(w.dur)+" h":"",w.dist?w.dist+" km":""].filter(Boolean).join(" · "))}</small></span>${status(w,a,w.date,td)}</button>`}).join("");
     return `<button class="wkh" data-wk="${k}"><b class="num">${dm(m)} – ${dm(addD(m,6))} ${addD(m,6).getFullYear()}${k===iso(monday(new Date()))?" · tento týden":""}</b><span>${hm(p)} h · splněno ${ok}/${list.length} ›</span></button>${rows}`}).join("")}
 
+function renderStats(){
+  const L=W();$("wk").innerHTML=`Přehled plnění<small>jak se daří držet plán</small>`;
+  $("tot").style.display=$("sports").style.display="none";
+  const td=iso(new Date()),past=L.filter(w=>w.date<=td);
+  if(!past.length){$("days").innerHTML='<div class="empty"><b>Zatím není co hodnotit.</b><br>Naplánované tréninky se vyhodnotí, až proběhnou.</div>';return}
+  const days=match([...new Set(past.map(w=>w.date))],AA),actOf=w=>days[w.date]?.plan.find(x=>x.w.id===w.id)?.a;
+  const sp={};Object.keys(SP).forEach(k=>sp[k]={n:0,ok:0});const wks={};let N=0,OK=0;
+  past.forEach(w=>{const done=!!(actOf(w)||w.done),s=sp[w.sport]||sp.other,k=iso(monday(parse(w.date))),o=wks[k]=wks[k]||{n:0,ok:0,p:0,a:0};
+    s.n++;if(done)s.ok++;o.n++;o.p+=+w.dur||0;o.a+=(actOf(w)?.min||0);if(done)o.ok++;N++;if(done)OK++});
+  const pct=(ok,n)=>n?Math.round(ok/n*100):0,col=p=>p>=85?"var(--ok)":p>=60?"var(--z4)":"var(--miss)";
+  const bar=p=>`<span class="bar2"><b style="width:${p}%;background:${col(p)}"></b></span>`;
+  const ov=pct(OK,N),now=iso(monday(new Date()));
+  let h=`<div class="box" style="margin-top:0"><h3>Celkem · ${past.length} proběhlých tréninků</h3><div class="cmp" style="border:0;padding-bottom:0"><span>Plnění</span>${bar(ov)}<span class="n">${OK}/${N} · ${ov}%</span></div></div>`;
+  h+=`<h2 class="sec">Podle sportu</h2>`+Object.entries(sp).filter(([,s])=>s.n).sort((a,b)=>b[1].n-a[1].n)
+    .map(([k,s])=>{const p=pct(s.ok,s.n);return `<div class="cmp"><span>${esc(SP[k].n)}</span>${bar(p)}<span class="n">${s.ok}/${s.n} · ${p}%</span></div>`}).join("");
+  h+=`<h2 class="sec">Po týdnech</h2>`+Object.keys(wks).sort().reverse()
+    .map(k=>{const o=wks[k],p=pct(o.ok,o.n),m=parse(k);
+      return `<button class="cmp" data-wk="${k}" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer"><span>${dm(m)}${k===now?" •":""}</span>${bar(p)}<span class="n">${o.ok}/${o.n} · ${p}% · ${hm(o.a)} h</span></button>`}).join("");
+  h+=`<p class="hint" style="margin-top:12px">Splněno = trénink má odpovídající aktivitu ze Stravy nebo je ručně označený jako hotový. Budoucí tréninky se nepočítají, „•" je tento týden. Klikni na týden pro detail.</p>`;
+  $("days").innerHTML=h}
+
 $("days").addEventListener("click",e=>{if(suppress){suppress=false;return}
-  const h=e.target.closest(".wkh");if(h){go(parse(h.dataset.wk));return}
+  const h=e.target.closest("[data-wk]");if(h){go(parse(h.dataset.wk));return}
   const b=e.target.closest("[data-id],[data-act]");if(!b)return;
   if(b.dataset.id){const w=W().find(x=>x.id===b.dataset.id);if(w)detail(w)}
   else{const a=A.find(x=>x.id===b.dataset.act);if(a)actDetail(a)}});
@@ -391,7 +434,7 @@ function detail(w){open=w.id;const d=parse(w.date),a=match([w.date],view==="all"
   +`<label>Přesunout na den</label><div class="mv">${[...Array(7)].map((_,i)=>{const x=addD(mo,i),s=iso(x);return `<button data-mv="${s}" aria-current="${s===w.date}">${DN[i]}<small>${dm(x)}</small></button>`}).join("")}</div>
   <label for="md">nebo jiné datum</label><input type="date" id="md" value="${esc(w.date)}">
   <label for="nt">Moje poznámka / pocit</label><textarea id="nt" placeholder="Jak to šlo? Claude si to přečte.">${esc(w.note||"")}</textarea>
-  <div class="row"><button class="btn pri" id="sv">Uložit poznámku</button>${a?"":`<button class="btn" id="dn">${w.done?"Zrušit ✓":"Označit jako hotové"}</button>`}<button class="btn" id="ed">Upravit</button><button class="btn del" id="dl">Smazat</button></div><div class="msg" id="ms"></div>`;
+  <div class="row"><button class="btn pri" id="sv">Uložit poznámku</button>${a?"":`<button class="btn" id="dn">${w.done?"Zrušit ✓":"Označit jako hotové"}</button>`}${w.sport==="bike"&&w.steps?.length?'<button class="btn" id="zwo">⬇ ROUVY .zwo</button>':""}<button class="btn" id="ed">Upravit</button><button class="btn del" id="dl">Smazat</button></div><div class="msg" id="ms"></div>`;
   ov.classList.add("open");$("cx").onclick=close;
   if(w.sport==="strength"){gymInit(w);$("gym").innerHTML=gymHTML(w);gymBind(w)}
   if(a){a.wid=w.id;loadCharts(a)}
@@ -400,6 +443,7 @@ function detail(w){open=w.id;const d=parse(w.date),a=match([w.date],view==="all"
   $("sv").onclick=()=>upd(w.id,{note:$("nt").value},"Poznámka: "+w.title).then(()=>msg("Poznámka uložena.",1),e=>msg(e.message));
   if($("dn"))$("dn").onclick=()=>{upd(w.id,{done:!w.done},(w.done?"Zrušeno: ":"Hotovo: ")+w.title).catch(()=>{});close()};
   $("ed").onclick=()=>edit(w);
+  if($("zwo"))$("zwo").onclick=()=>dl(slug(w.title||"trenink")+".zwo",zwoXML(w),"application/xml");
   let arm=false;$("dl").onclick=()=>{if(!arm){arm=true;$("dl").textContent="Opravdu smazat?";return}
     commit(D=>{D.workouts=D.workouts.filter(x=>x.id!==w.id)},"Smazán trénink: "+w.title).catch(()=>{});close()}}
 function actDetail(a){open="a"+a.id;sh.innerHTML=head(a.name,"Strava · "+esc(a.start_local.slice(0,16).replace("T"," ")))+`<div class="sv" style="font-size:16px">${actLine(a)}</div>${chartsBox(a)}<p>${stravaLink(a)}</p>`;
@@ -555,9 +599,9 @@ render();
   if(q.get("code")||q.get("error")){history.replaceState(null,"",location.pathname+location.hash);
     if(q.get("code"))try{await stExchange(q.get("code"))}catch(e){stravaMsg="Připojení Stravy selhalo: "+e.message}
     else stravaMsg="Připojení Stravy bylo zrušeno."}
-  await loadData();render();loadStrava(view==="all");
+  await loadData();render();loadStrava(view!=="week");
   const refresh=async()=>{if(saving||drag||document.hidden)return;const old=SHA;await loadData();if(SHA!==old)render()};
-  setInterval(refresh,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){refresh();stCache={};loadStrava(view==="all")}});
+  setInterval(refresh,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){refresh();stCache={};loadStrava(view!=="week")}});
 })();
 }
 </script>
