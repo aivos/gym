@@ -1,300 +1,486 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1116">
-<title>GymLog · Ivo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tréninkový plán</title>
+<meta name="theme-color" content="#12171a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{
-  --bg:#0e1116;--card:#181d25;--card2:#212733;--ink:#f3f4f2;--dim:#8b93a0;--line:#2b323d;
-  --acc:#3ecf8e;--acc2:#33b1d6;--run:#f2683c;--gold:#f5c451;--danger:#e2555a;
-  --radius:14px;
-}
-html,body{height:100%}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);
-  font-size:16px;line-height:1.5;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.wrap{max-width:560px;margin:0 auto;padding:1rem 1rem 6rem}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;padding-top:.5rem}
-header h1{font-size:1.4rem;font-weight:800;letter-spacing:-.01em}
-header h1 .g{color:var(--acc)}
-header .data-btn{background:var(--card2);border:1px solid var(--line);color:var(--dim);font-size:13px;
-  padding:7px 12px;border-radius:20px;cursor:pointer}
-h2{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:1.4rem 0 .7rem}
-
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pick button{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem .8rem;
-  color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;text-align:left;transition:border-color .15s}
-.pick button:active{border-color:var(--acc)}
-.pick button small{display:block;color:var(--dim);font-weight:400;font-size:12px;margin-top:3px}
-.pick button.a{border-left:4px solid var(--acc)}
-.pick button.b{border-left:4px solid var(--acc2)}
-.pick button.custom{border-left:4px solid var(--gold);grid-column:1/-1}
-
-.hist-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;
-  margin-bottom:9px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.hist-item .ht{font-weight:600;font-size:14.5px}
-.hist-item .hd{font-size:12px;color:var(--dim);margin-top:2px}
-.hist-item .hbadge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--card2);color:var(--dim);white-space:nowrap}
-.empty{color:var(--dim);font-size:14px;text-align:center;padding:2rem 1rem;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
-
-/* workout screen */
-.ex-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin-bottom:11px}
-.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:.5rem}
-.ex-name{font-weight:700;font-size:15px}
-.ex-target{font-size:12px;color:var(--dim);margin-top:1px}
-.ex-last{font-size:12px;color:var(--gold);margin-top:3px}
-.ex-del{background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
-.sets{display:flex;flex-direction:column;gap:7px;margin-top:.6rem}
-.set-row{display:flex;align-items:center;gap:8px}
-.set-row .snum{width:22px;color:var(--dim);font-size:13px;font-weight:600;flex-shrink:0}
-.set-row input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;
-  color:var(--ink);font-size:17px;padding:11px 10px;text-align:center;font-weight:600}
-.set-row input:focus{outline:none;border-color:var(--acc)}
-.set-row .unit{color:var(--dim);font-size:13px;flex-shrink:0;width:18px}
-.set-row .srm{background:none;border:none;color:var(--dim);font-size:17px;cursor:pointer;padding:0 2px;flex-shrink:0}
-.addset{background:var(--card2);border:1px dashed var(--line);color:var(--acc);border-radius:10px;
-  padding:9px;width:100%;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px}
-.addex{background:var(--card2);border:1px dashed var(--line);color:var(--gold);border-radius:var(--radius);
-  padding:.9rem;width:100%;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:11px}
-
-.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);
-  padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));display:flex;gap:10px;max-width:560px;margin:0 auto}
-.bar button{flex:1;border:none;border-radius:var(--radius);padding:1rem;font-size:15px;font-weight:700;cursor:pointer}
-.bar .save{background:var(--acc);color:#07120c}
-.bar .cancel{flex:0 0 auto;background:var(--card2);color:var(--dim);border:1px solid var(--line);padding:1rem 1.3rem}
-
-/* detail */
-.det-ex{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;margin-bottom:9px}
-.det-ex .dn{font-weight:700;font-size:14.5px;margin-bottom:.4rem}
-.det-sets{display:flex;flex-wrap:wrap;gap:6px}
-.det-sets .chip{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
-.det-sets .chip b{color:var(--acc)}
-
-/* progress mini */
-.prog{margin-top:.5rem;display:flex;align-items:flex-end;gap:3px;height:34px}
-.prog .b{flex:1;background:var(--acc);border-radius:2px 2px 0 0;min-height:3px;opacity:.75}
-
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);
-  padding:1.2rem;max-width:420px;width:92%;margin:auto}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog h3{font-size:1.05rem;margin-bottom:.8rem}
-dialog input,dialog select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;
-  color:var(--ink);font-size:16px;padding:11px;margin-bottom:.7rem}
-dialog .drow{display:flex;gap:8px;margin-top:.4rem}
-dialog button{flex:1;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer}
-dialog .ok{background:var(--acc);color:#07120c}
-dialog .no{background:var(--card2);color:var(--dim);border:1px solid var(--line)}
-dialog .no.danger{color:var(--danger)}
-.muted{color:var(--dim);font-size:12.5px;line-height:1.5}
-.back{background:none;border:none;color:var(--acc);font-size:14px;font-weight:600;cursor:pointer;padding:0;margin-bottom:.8rem}
+/* VOICE: practical coach's week sheet, sporty but calm, made for a phone.
+   IDEA: the printed weekly training card a coach hands out — plan on paper, real ride stamped next to it.
+   PICTURE: each workout drawn as its own interval profile (zone blocks), Strava result stamped beneath in orange.
+   COLOUR and TYPE: white sheet, deep ink header band, zone colours carry the data, Strava orange only for real activities; Barlow Condensed numbers, Barlow text.
+   LAYOUT: ink band with week + totals, then day rows with hanging dates, bottom sheet for detail and editing. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1316);--ink:light-dark(#12171a,#e8edf0);--mute:light-dark(#5d6a74,#93a1ab);
+--panel:light-dark(#f2f5f7,#162027);--line:light-dark(#e1e6ea,#25313a);--band:light-dark(#12171a,#0a0f12);--bandInk:#f4f7f9;
+--strava:#fc4c02;--ok:light-dark(#1f8a5b,#4cc38a);--miss:light-dark(#b42335,#f06a7a);
+--z1:#a3b1bc;--z2:#3d8fd6;--z3:#2fa678;--z4:#e2b021;--z5:#ef7a2b;--z6:#d9354a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;letter-spacing:.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--z2);outline-offset:2px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--band);color:var(--bandInk)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0;flex:1 1 220px}
+.top small{display:block;font:500 15px Barlow,sans-serif;color:#aab7c0;letter-spacing:0}
+.nav{display:flex;gap:6px}
+.nb{min-width:44px;height:44px;border-radius:10px;border:1px solid #33414b;background:#1b252c;color:#f4f7f9;padding:0 12px;font-weight:600}
+.nb:hover{background:#26333c}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.tot div{background:#1b252c;border-radius:12px;padding:10px 12px}
+.tot .num{font-size:clamp(26px,6vw,36px);line-height:1;display:block;white-space:nowrap}
+.tot span{font-size:13px;color:#aab7c0}
+.tot .s{color:var(--strava)}
+.sports{margin-top:12px;display:grid;gap:6px}
+.sp{display:grid;grid-template-columns:5.5em minmax(0,1fr) 7.5em;align-items:center;gap:8px;font-size:14px;color:#cfd8de}
+.bar{position:relative;height:10px;border-radius:5px;background:#26323a;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:#4d5d69;border-radius:5px}
+.bar b{position:absolute;inset:2px auto 2px 0;background:var(--strava);border-radius:4px}
+.sp .num{font-size:16px;text-align:right;white-space:nowrap}
+.conn{margin-top:12px;font-size:13px;color:#aab7c0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.conn .dot{width:8px;height:8px;border-radius:50%;background:#56656f}
+.conn.on .dot{background:var(--strava)}
+.conn button{background:none;border:1px solid #3a4852;border-radius:8px;color:#f4f7f9;padding:6px 10px;min-height:36px}
+.day{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.day.today .dl .num{color:var(--strava)}
+.dl .num{font-size:30px;line-height:1;display:block}
+.dl span{font-size:13px;color:var(--mute);white-space:nowrap}
+.items{display:grid;gap:10px}
+.rest{color:var(--mute);font-size:15px;padding-top:6px}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.card:hover{border-color:var(--mute)}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;color:#fff}
+.ic svg{width:18px;height:18px}
+.ct{font-weight:600;flex:1 1 140px;line-height:1.25}
+.meta{font-size:14px;color:var(--mute);white-space:nowrap}
+.st{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.st.miss{background:color-mix(in srgb,var(--miss) 14%,transparent);color:var(--miss)}
+.st.plan{background:var(--line);color:var(--mute)}
+.prof{display:block;width:100%;height:30px;margin-top:10px;border-radius:4px;background:var(--line)}
+.sv{margin-top:8px;font-size:14px;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:baseline}
+.sv .lab{color:var(--strava);font-weight:600}
+.sv span{white-space:nowrap}
+.extra{background:transparent;border-style:dashed}
+.empty{padding:26px 0;color:var(--mute)}
+.empty b{color:var(--ink)}
+footer{color:var(--mute);font-size:13px}
+footer>div>div{margin-top:4px}
+.leg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(5,9,12,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.open{display:flex}
+.sh{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px max(4vw,16px) 28px}
+.sh h2{font-size:clamp(28px,6vw,36px);line-height:1.05;margin:4px 0 6px;text-wrap:balance}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.bigp{display:block;width:100%;height:90px;border-radius:6px;background:var(--line);margin:12px 0}
+.steps{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:3.6em 2.4em minmax(0,1fr);gap:8px;font-size:15px;align-items:baseline}
+.steps .num{font-size:17px;text-align:right}
+.zt{font-size:12px;font-weight:700;border-radius:4px;padding:1px 4px;color:#fff;text-align:center}
+.desc{white-space:pre-wrap;margin:8px 0 14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.box h3{margin:0 0 6px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font-weight:600}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.del{color:var(--miss)}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;font-size:16px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.hint{font-size:13px;color:var(--mute)}
+.fab{position:fixed;right:max(4vw,16px);bottom:20px;height:52px;border-radius:26px;border:0;background:var(--strava);color:#fff;font-weight:600;padding:0 20px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5}
+.msg{font-size:14px;color:var(--miss);margin-top:8px}
+.tabs{display:flex;gap:6px;margin-top:14px}
+.tab{min-height:40px;border-radius:20px;border:1px solid #33414b;background:transparent;color:#cfd8de;padding:0 16px;font-weight:600}
+.tab[aria-pressed=true]{background:#f4f7f9;color:#12171a;border-color:#f4f7f9}
+.card[data-id]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.card.dragging{opacity:.35}
+.ghost{position:fixed;left:0;top:0;z-index:20;pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.3);transform-origin:center;opacity:.95;margin:0}
+.day.drop{background:color-mix(in srgb,var(--strava) 9%,transparent);box-shadow:inset 3px 0 0 var(--strava)}
+.dhint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.mv{display:flex;gap:6px;flex-wrap:wrap}
+.mv button{min-width:52px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;line-height:1.1;padding:4px 8px}
+.mv button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.mv small{display:block;font-weight:500;font-size:12px;color:inherit;opacity:.75}
+.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%;text-align:left;background:none;border:0;border-bottom:2px solid var(--ink);padding:18px 0 6px;margin-top:8px}
+.wkh .num{font-size:24px}
+.wkh span{font-size:14px;color:var(--mute);white-space:nowrap}
+.lr{display:grid;grid-template-columns:4.6em 28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:52px}
+.lr .d{font-size:14px;color:var(--mute);white-space:nowrap}
+.lr .t{font-weight:600;line-height:1.25}
+.ex{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--panel)}
+.exh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.exh b{font-size:16px}
+.last{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.srow{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto minmax(0,1fr) 2.2em;gap:6px;align-items:center;margin-top:6px}
+.srow input{min-height:44px;padding:8px 10px;text-align:right}
+.srow span{color:var(--mute);font-size:14px;text-align:center}
+.srow .rm{min-height:40px;border:0;background:none;color:var(--mute);font-size:18px}
+.adds{margin-top:8px;min-height:40px;border:1px dashed var(--line);background:none;border-radius:10px;width:100%;color:var(--mute);font-weight:600}
+.gymh{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.gymh h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:24px}
+.imp{margin-top:10px}
+.imp label{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-weight:600;cursor:pointer;margin:0}
+.lr .t small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+@media(max-width:600px){.tot{gap:6px}.tot div{padding:8px 10px}.sp{grid-template-columns:4.6em minmax(0,1fr) 6.6em}.day{grid-template-columns:3.4em minmax(0,1fr);gap:10px}.dl .num{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.sh{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
-
+<header class="band"><div class="wrap">
+  <div class="top">
+    <h1 id="wk">Tréninkový plán<small>načítám týden…</small></h1>
+    <div class="nav"><button class="nb" id="gear" aria-label="Nastavení">⚙</button><button class="nb" id="prev" aria-label="Předchozí týden">‹</button><button class="nb" id="today">Dnes</button><button class="nb" id="next" aria-label="Další týden">›</button></div>
+  </div>
+  <div class="tabs"><button class="tab" id="tw" aria-pressed="true">Týden</button><button class="tab" id="ta" aria-pressed="false">Vše naplánované</button></div>
+  <div class="tot" id="tot"></div>
+  <div class="sports" id="sports"></div>
+  <div class="conn" id="conn"><i class="dot"></i><span>Strava: připojuji…</span></div>
+</div></header>
+<main class="band" style="padding-top:8px"><div class="wrap" id="days"></div></main>
+<footer class="band" style="padding-top:0;padding-bottom:90px"><div class="wrap">
+  <div class="leg" id="leg"></div>
+  <div id="ath"></div>
+  <div>Plán zapisuje Claude do <a href="https://github.com/aivos/gym" style="color:inherit">aivos/gym</a>; aktivity se načítají ze Stravy. <span id="sync"></span></div>
+</div></footer>
+<button class="fab" id="add">+ Trénink</button>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
 <script>
-// ---------- Data ----------
-const KEY='gymlog_v1';
-const DEFAULT_EX={
-  A:[  // Silovna A: dřep + tah (záda) + core
-    {n:'Zadní/goblet dřep',t:'3×10'},
-    {n:'Rumunský mrtvý tah',t:'3×10'},
-    {n:'Přítahy / veslování (nebo shyby)',t:'3×10 · záda/plavání'},
-    {n:'Hip thrust',t:'3×12'},
-    {n:'Pallof press',t:'3×10/strana'},
-    {n:'Výpony na jedné noze',t:'3×12/noha · kotník'},
-  ],
-  B:[  // Silovna B: hinge + tlak (ramena/hrudník) + manžeta
-    {n:'Mrtvý tah',t:'3×8'},
-    {n:'Bulharský dřep',t:'3×8/noha'},
-    {n:'Tlak nad hlavu (shoulder press)',t:'3×10 · ramena'},
-    {n:'Kliky / bench press',t:'3×10 · hrudník'},
-    {n:'Vnější rotace + face pull (guma)',t:'3×12 · manžeta'},
-    {n:'Side plank',t:'3×30s/strana'},
-  ]
-};
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{workouts:[]}}catch(e){return{workouts:[]}}}
-function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){alert('Nepodařilo se uložit (úložiště prohlížeče nedostupné).')}}
-let db=load();
-let draft=null; // rozpracovaný trénink
+{
+const REPO="aivos/gym",FILE="data.json",BR="main",API=`https://api.github.com/repos/${REPO}/contents/${FILE}`;
+const SP={bike:{n:"Kolo",c:"#2b59c3",p:'<circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h6l3.5 7M9 9l3 7h-6.5M13 6h3"/>'},
+run:{n:"Běh",c:"#c2410c",p:'<circle cx="14" cy="4.5" r="2"/><path d="m6 20 3.5-5 3 2 1-5 3 3h3M9.5 10l3-3 2.5 2"/>'},
+swim:{n:"Plavání",c:"#0e8fa8",p:'<path d="M2 17c2 0 2-1.5 4-1.5S8 17 10 17s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 12l4-4 5 4"/><circle cx="17" cy="7" r="2"/>'},
+strength:{n:"Posilovna",c:"#6d3fd6",p:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>'},
+other:{n:"Jiné",c:"#5f6f7b",p:'<path d="m3 19 6-11 4 6 3-4 5 9z"/>'}};
+const ZC=["","var(--z1)","var(--z2)","var(--z3)","var(--z4)","var(--z5)","var(--z6)"];
+const ZN=["","Z1 regenerace","Z2 vytrvalost","Z3 tempo","Z4 práh","Z5 VO2max","Z6 anaerobní"];
+const ZP=[[0,0],[0,55],[56,75],[76,90],[91,105],[106,120],[121,150]];
+const DN=["Po","Út","St","Čt","Pá","So","Ne"];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,(b||1)-1,c||1)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return addD(x,-((x.getDay()+6)%7))};
+const hm=min=>{min=Math.round(min||0);return Math.floor(min/60)+":"+pad(min%60)};
+const pace=s=>{s=Math.round(s);return Math.floor(s/60)+":"+pad(s%60)};
+const dm=d=>d.getDate()+". "+(d.getMonth()+1)+".";
+const cat=t=>/Ride|Velomobile|Handcycle/.test(t)?"bike":/Run/.test(t)?"run":/Swim/.test(t)?"swim":/Weight|Workout|Crossfit|Yoga|Pilates/.test(t)?"strength":"other";
+const icon=s=>{const o=SP[s]||SP.other;return `<span class="ic" style="background:${o.c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${o.p}</svg></span>`};
+const prof=(steps,cls)=>{if(!steps||!steps.length)return"";const T=steps.reduce((a,s)=>a+(+s.d||0),0)||1;let x=0;
+  const r=steps.map(s=>{const z=Math.min(6,Math.max(1,+s.z||1)),w=+s.d||0,o=`<rect x="${x}" y="${6-z}" width="${w}" height="${z}" fill="${ZC[z]}" stroke="var(--bg)" stroke-width="1" vector-effect="non-scaling-stroke"/>`;x+=w;return o}).join("");
+  return `<svg class="${cls}" viewBox="0 0 ${T} 6" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`};
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null||v===""?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
+const b64e=s=>{const b=new TextEncoder().encode(s);let o="";for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
 
-// ---------- Helpers ----------
-const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
-const fmtDate=(iso)=>{const d=new Date(iso);return d.toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric',year:'numeric'})};
-const dayName=(iso)=>new Date(iso).toLocaleDateString('cs-CZ',{weekday:'long'});
-function lastFor(exName){ // najdi posledni zaznam cviku
-  for(let i=db.workouts.length-1;i>=0;i--){
-    const e=db.workouts[i].entries.find(x=>x.exercise===exName && x.sets.some(s=>s.weight||s.reps));
-    if(e)return{date:db.workouts[i].date,sets:e.sets.filter(s=>s.weight||s.reps)};
-  }
-  return null;
-}
-function historyFor(exName){ // vsechny max vahy v case
-  const out=[];
-  db.workouts.forEach(w=>{
-    const e=w.entries.find(x=>x.exercise===exName);
-    if(e){const mx=Math.max(0,...e.sets.map(s=>+s.weight||0));if(mx>0)out.push(mx)}
-  });
-  return out;
-}
+/* ---------- data in GitHub ---------- */
+let DATA={athlete:{},workouts:[]},SHA=null,loaded=false,loadErr="",saving=0;
+const W=()=>Array.isArray(DATA.workouts)?DATA.workouts:(DATA.workouts=[]);
+const tok=()=>LS.get("gh_token");
+async function loadData(){
+  const h={Accept:"application/vnd.github+json"};if(tok())h.Authorization="Bearer "+tok();
+  try{const r=await fetch(API+"?ref="+BR+"&t="+Date.now(),{headers:h,cache:"no-store"});if(!r.ok)throw new Error("GitHub "+r.status);
+    const j=await r.json();SHA=j.sha;DATA=JSON.parse(b64d(j.content));loadErr=""}
+  catch(e){try{const r=await fetch(FILE+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;DATA=await r.json();SHA=null;loadErr=""}
+    catch(_){loadErr="Data se nepodařilo načíst."}}
+  loaded=true}
+let chain=Promise.resolve();
+function commit(mut,msg){if(!tok()){openSettings("Pro úpravy vlož GitHub klíč.");return Promise.reject(new Error("bez klíče"))}
+  mut(DATA);render();saving++;setSync();
+  const job=chain.then(async()=>{let last;
+    for(let i=0;i<3;i++){if(!SHA||i>0){await loadData();mut(DATA)}
+      const r=await fetch(API,{method:"PUT",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json","Content-Type":"application/json"},
+        body:JSON.stringify({message:msg,content:b64e(JSON.stringify(DATA,null,1)),sha:SHA||undefined,branch:BR})});
+      if(r.ok){SHA=(await r.json()).content.sha;return}
+      last=r.status;if(r.status===401||r.status===403)throw new Error("GitHub klíč nemá oprávnění ("+r.status+")");
+      if(r.status!==409&&r.status!==422)break}
+    throw new Error("Uložení se nepovedlo ("+last+")")});
+  chain=job.catch(()=>{});
+  return job.then(()=>{saving--;setSync()},async e=>{saving--;await loadData();render();setSync(e.message);throw e})}
+const upd=(id,f,msg)=>commit(D=>{const w=D.workouts.find(x=>x.id===id);if(w)Object.assign(w,f)},msg||"Úprava tréninku");
+function setSync(err){const s=$("sync");if(!s)return;s.textContent=err?err:saving?"Ukládám…":tok()?"Uloženo v GitHubu":"Jen pro čtení – úpravy po vložení klíče v ⚙";s.style.color=err?"var(--miss)":""}
 
-// ---------- Render: Home ----------
-function home(){
-  draft=null;
-  const app=document.getElementById('app');app.innerHTML='';
-  app.append($(`<header><h1><span class="g">Gym</span>Log</h1><button class="data-btn" id="dataBtn">⋯ data</button></header>`));
+/* ---------- Strava ---------- */
+const ST={id:()=>LS.get("st_id"),sec:()=>LS.get("st_sec"),rt:()=>LS.get("st_rt")};
+const redirect=()=>location.origin+location.pathname;
+let stravaMsg="",stCache={};
+async function stToken(){let at=LS.get("st_at"),exp=+LS.get("st_exp")||0;
+  if(at&&exp-120>Date.now()/1000)return at;if(!ST.rt())throw new Error("noauth");
+  const r=await fetch("https://www.strava.com/oauth/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:new URLSearchParams({client_id:ST.id(),client_secret:ST.sec(),grant_type:"refresh_token",refresh_token:ST.rt()})});
+  if(!r.ok)throw new Error("refresh "+r.status);const j=await r.json();saveTok(j);return j.access_token}
+function saveTok(j){LS.set("st_at",j.access_token);LS.set("st_rt",j.refresh_token);LS.set("st_exp",String(j.expires_at))}
+async function stExchange(code){const r=await fetch("https://www.strava.com/oauth/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+  body:new URLSearchParams({client_id:ST.id(),client_secret:ST.sec(),code,grant_type:"authorization_code"})});
+  if(!r.ok)throw new Error("Strava odmítla přihlášení ("+r.status+")");saveTok(await r.json())}
+function normA(a){const t=a.sport_type||a.type||"";return{id:String(a.id),name:String(a.name||""),sport_type:t,cat:cat(t),start_local:String(a.start_date_local||"").slice(0,19),
+  min:(+a.moving_time||0)/60,km:(+a.distance||0)/1000,sp:+a.average_speed||0,re:+a.suffer_score||0,w:a.device_watts||a.average_watts?+a.average_watts||0:0,hr:+a.average_heartrate||0,el:+a.total_elevation_gain||0}}
+async function fetchActs(a,b){const k=a+b,c=stCache[k];if(c&&Date.now()-c.t<300000)return c.v;
+  const at=await stToken(),after=Math.floor(parse(a).getTime()/1000)-86400,before=Math.floor(addD(parse(b),1).getTime()/1000)+86400;let out=[];
+  for(let p=1;p<=3;p++){const r=await fetch(`https://www.strava.com/api/v3/athlete/activities?after=${after}&before=${before}&per_page=200&page=${p}`,{headers:{Authorization:"Bearer "+at}});
+    if(r.status===401){LS.set("st_at",null);throw new Error("auth")}if(r.status===429)throw new Error("limit");if(!r.ok)throw new Error("Strava "+r.status);
+    const j=await r.json();out=out.concat(j.map(normA));if(j.length<200)break}
+  out=out.filter(x=>x.start_local.slice(0,10)>=a&&x.start_local.slice(0,10)<=b);stCache[k]={t:Date.now(),v:out};return out}
+function actLine(a){const b=[hm(a.min)];
+  if(a.cat==="swim"){if(a.km)b.push(Math.round(a.km*1000)+" m");if(a.sp)b.push(pace(100/a.sp)+" /100 m")}
+  else{if(a.km>0.05)b.push(a.km.toFixed(1).replace(".",",")+" km");if(a.cat==="run"&&a.sp)b.push(pace(1000/a.sp)+" /km");
+    if(a.cat==="bike")b.push(a.w?Math.round(a.w)+" W":a.sp?(a.sp*3.6).toFixed(1).replace(".",",")+" km/h":"");if(a.cat==="other"&&a.el>50)b.push(Math.round(a.el)+" m ↑")}
+  if(a.hr)b.push(Math.round(a.hr)+" tep");if(a.re)b.push("RE "+a.re);
+  return b.filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}
+let A=[],AA=[],stState="";
+async function loadStrava(all){if(!ST.id()||!ST.rt()){stState="off";stravaMsg="Strava není připojená – připoj ji v ⚙ Nastavení.";render();return}
+  try{if(all){const ds=W().map(w=>w.date).sort(),td=iso(new Date());if(!ds.length||ds[0]>td)return;AA=await fetchActs(ds[0],ds[ds.length-1]<td?ds[ds.length-1]:td)}
+    else{A=await fetchActs(iso(wk),iso(addD(wk,6)))}
+    const t=new Date();stState="ok";stravaMsg=`Strava připojená · aktualizováno ${t.getHours()}:${pad(t.getMinutes())}`}
+  catch(e){stState="err";stravaMsg=e.message==="auth"||e.message==="noauth"||/refresh/.test(e.message)?"Strava vyžaduje nové připojení – ⚙ Nastavení.":e.message==="limit"?"Strava: překročen limit dotazů, zkus to za 15 minut.":"Stravu se nepodařilo načíst ("+e.message+")."}
+  render()}
 
-  app.append($(`<h2>Nový trénink</h2>`));
-  const pick=$(`<div class="pick"></div>`);
-  pick.append($(`<button class="a" data-t="A">Silovna A<small>Dřep + tah (záda) + core</small></button>`));
-  pick.append($(`<button class="b" data-t="B">Silovna B<small>Hinge + tlak (ramena) + manžeta</small></button>`));
-  pick.append($(`<button class="custom" data-t="custom">+ Vlastní trénink<small>Postav si vlastní sestavu</small></button>`));
-  pick.querySelectorAll('button').forEach(b=>b.onclick=()=>startWorkout(b.dataset.t));
-  app.append(pick);
+/* ---------- state & routing ---------- */
+let wk=monday(new Date()),view="week",open=null,suppress=false;
+const ath=()=>DATA.athlete||{};
+const readHash=()=>{const h=location.hash;if(h==="#vse"){view="all";return}view="week";const m=h.match(/^#w(\d{4}-\d\d-\d\d)$/);if(m)wk=monday(parse(m[1]))};
+readHash();addEventListener("hashchange",()=>{readHash();render();loadStrava(view==="all")});
+const setHash=()=>history.replaceState(null,"",view==="all"?"#vse":"#w"+iso(wk));
+const go=d=>{wk=d;view="week";setHash();A=[];render();loadStrava(false);scrollTo(0,0)};
+$("prev").onclick=()=>go(addD(wk,-7));$("next").onclick=()=>go(addD(wk,7));$("today").onclick=()=>go(monday(new Date()));
+$("tw").onclick=()=>{view="week";setHash();render()};$("ta").onclick=()=>{view="all";setHash();render();loadStrava(true)};
 
-  app.append($(`<h2>Historie (${db.workouts.length})</h2>`));
-  if(!db.workouts.length){
-    app.append($(`<div class="empty">Zatím žádný trénink.<br>Začni výběrem nahoře. 💪</div>`));
-  }else{
-    [...db.workouts].reverse().forEach(w=>{
-      const sets=w.entries.reduce((a,e)=>a+e.sets.filter(s=>s.weight||s.reps).length,0);
-      const it=$(`<div class="hist-item"><div><div class="ht">${w.title}</div><div class="hd">${dayName(w.date)} ${fmtDate(w.date)} · ${sets} sérií</div></div><div class="hbadge">${w.type}</div></div>`);
-      it.onclick=()=>detail(w.id);
-      app.append(it);
-    });
-  }
-  document.getElementById('dataBtn').onclick=dataDialog;
-}
+function match(dates,acts){const days={};dates.forEach(d=>days[d]={plan:[],act:[]});
+  W().filter(w=>days[w.date]).sort((a,b)=>(a.order||0)-(b.order||0)).forEach(w=>days[w.date].plan.push({w,a:null}));
+  acts.forEach(a=>{const d=a.start_local.slice(0,10);if(!days[d])return;const p=days[d].plan.find(p=>!p.a&&p.w.sport===a.cat);if(p)p.a=a;else days[d].act.push(a)});
+  return days}
+const weekDates=()=>[...Array(7)].map((_,i)=>iso(addD(wk,i)));
+const status=(w,a,d,td)=>a||w.done?'<span class="st ok">✓ hotovo</span>':d<td?'<span class="st miss">nesplněno</span>':'<span class="st plan">plán</span>';
 
-// ---------- Render: Workout entry ----------
-function startWorkout(type){
-  const today=new Date().toISOString().slice(0,10);
-  let entries,title;
-  if(type==='custom'){entries=[];title='Vlastní trénink';}
-  else{entries=DEFAULT_EX[type].map(e=>({exercise:e.n,target:e.t,sets:[{weight:'',reps:''}]}));
-       title=type==='A'?'Silovna A':'Silovna B';}
-  draft={id:Date.now(),date:today,type:type==='custom'?'Vlastní':type,title,entries};
-  workoutScreen();
-}
-function workoutScreen(){
-  const app=document.getElementById('app');app.innerHTML='';
-  app.append($(`<button class="back" id="bk">‹ Zpět bez uložení</button>`));
-  const hd=$(`<header><h1>${draft.title}</h1></header>`);
-  app.append(hd);
-  const dateIn=$(`<input type="date" value="${draft.date}" style="width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px;margin-bottom:1rem;font-size:15px">`);
-  dateIn.onchange=()=>draft.date=dateIn.value;
-  app.append(dateIn);
+function render(){
+  $("tw").setAttribute("aria-pressed",view==="week");$("ta").setAttribute("aria-pressed",view==="all");
+  document.querySelector(".nav").style.visibility=view==="week"?"visible":"hidden";
+  const c=$("conn");c.className="conn"+(stState==="ok"?" on":"");c.innerHTML='<i class="dot"></i><span></span>';c.querySelector("span").textContent=stravaMsg||"Strava: načítám…";
+  $("leg").innerHTML=ZN.slice(1).map((n,i)=>`<span><i style="background:${ZC[i+1]}"></i>${esc(n)}</span>`).join("");
+  const t=ath();$("ath").textContent=[t.ftp?"FTP "+t.ftp+" W":"",t.lthrBike?"LTHR kolo "+t.lthrBike:"",t.lthrRun?"LTHR běh "+t.lthrRun:"",t.weight?t.weight+" kg":""].filter(Boolean).join(" · ");
+  if(!saving)setSync();
+  if(!loaded){$("days").innerHTML='<div class="empty">Načítám plán…</div>';return}
+  if(loadErr){$("days").innerHTML=`<div class="empty"><b>${esc(loadErr)}</b><br>Zkontroluj připojení a obnov stránku.</div>`;return}
+  view==="all"?renderAll():renderWeek()}
 
-  draft.entries.forEach((en,ei)=>app.append(exCard(en,ei)));
-  const addEx=$(`<button class="addex">+ Přidat cvik</button>`);
-  addEx.onclick=addExercise;
-  app.append(addEx);
+function renderWeek(){
+  const end=addD(wk,6),td=iso(new Date());
+  $("wk").innerHTML=`Týden ${dm(wk)} – ${dm(end)} ${end.getFullYear()}<small>Tréninkový plán</small>`;
+  const days=match(weekDates(),A),tot={},sum={p:0,a:0,n:0,ok:0};
+  Object.keys(SP).forEach(k=>tot[k]={p:0,a:0});
+  Object.values(days).forEach(d=>{d.plan.forEach(p=>{if(tot[p.w.sport])tot[p.w.sport].p+=+p.w.dur||0;sum.p+=+p.w.dur||0;sum.n++;if(p.a||p.w.done)sum.ok++});
+    [...d.plan.filter(p=>p.a).map(p=>p.a),...d.act].forEach(a=>{tot[a.cat].a+=a.min;sum.a+=a.min})});
+  $("tot").style.display=$("sports").style.display="";
+  $("tot").innerHTML=`<div><b class="num">${hm(sum.p)}</b><span>plán (h)</span></div><div><b class="num s">${hm(sum.a)}</b><span>Strava (h)</span></div><div><b class="num">${sum.ok}/${sum.n}</b><span>splněno</span></div>`;
+  const mx=Math.max(1,...Object.values(tot).map(t=>Math.max(t.p,t.a)));
+  $("sports").innerHTML=Object.entries(tot).filter(([,t])=>t.p||t.a).map(([k,t])=>`<div class="sp"><span>${SP[k].n}</span><span class="bar"><i style="width:${t.p/mx*100}%"></i><b style="width:${t.a/mx*100}%"></b></span><span class="num">${hm(t.a)} / ${hm(t.p)}</span></div>`).join("");
+  $("days").innerHTML=(sum.n&&tok()?'<p class="dhint">Trénink přesuneš na jiný den přetažením (na mobilu podrž prst a táhni) nebo v jeho detailu.</p>':"")+Object.entries(days).map(([d,v],i)=>{const dt=parse(d);
+    const cards=v.plan.map(({w,a})=>{const ns=Array.isArray(w.log)?filled(w.log.flatMap(e=>e.sets||[])).length:0;
+      const meta=[w.dur?hm(w.dur):"",w.dist?w.dist+" km":"",w.tss?w.tss+" TSS":"",ns?ns+" sérií zapsáno":""].filter(Boolean).join(" · ");
+      return `<button class="card" data-id="${esc(w.id)}"><div class="ch">${icon(w.sport)}<span class="ct">${esc(w.title||SP[w.sport]?.n)}</span>${status(w,a,d,td)}</div>
+      <div class="meta" style="margin-top:4px">${esc(meta)}</div>${prof(w.steps,"prof")}
+      ${a?`<div class="sv"><span class="lab">Strava</span>${actLine(a)}</div>`:""}</button>`}).join("");
+    const ex=v.act.map(a=>`<button class="card extra" data-act="${esc(a.id)}"><div class="ch">${icon(a.cat)}<span class="ct">${esc(a.name)}</span><span class="st plan">mimo plán</span></div><div class="sv"><span class="lab">Strava</span>${actLine(a)}</div></button>`).join("");
+    return `<section class="day${d===td?" today":""}" data-d="${d}"><div class="dl"><b class="num">${dt.getDate()}.${dt.getMonth()+1}.</b><span>${DN[i]}</span></div><div class="items">${cards+ex||'<div class="rest">Volno</div>'}</div></section>`}).join("")
+    +(sum.n===0&&!Object.values(days).some(d=>d.act.length)?`<div class="empty"><b>Na tento týden zatím nic není.</b><br>Napiš Claudovi do chatu třeba „naplánuj mi tento týden“ a tréninky se tu objeví.</div>`:"")}
 
-  const bar=$(`<div class="bar"><button class="cancel" id="cx">Zrušit</button><button class="save" id="sv">Uložit trénink</button></div>`);
-  document.body.append(bar);
-  document.getElementById('bk').onclick=()=>{bar.remove();home()};
-  document.getElementById('cx').onclick=()=>{bar.remove();home()};
-  document.getElementById('sv').onclick=()=>{saveWorkout();bar.remove()};
-}
-function exCard(en,ei){
-  const last=lastFor(en.exercise);
-  const lastTxt=last?`minule: ${last.sets.map(s=>`${s.weight||'–'}kg×${s.reps||'–'}`).join(', ')} (${fmtDate(last.date)})`:'první záznam';
-  const card=$(`<div class="ex-card"></div>`);
-  card.append($(`<div class="ex-head"><div><div class="ex-name">${en.exercise}</div>${en.target?`<div class="ex-target">cíl: ${en.target}</div>`:''}<div class="ex-last">${lastTxt}</div></div><button class="ex-del" title="odebrat cvik">✕</button></div>`));
-  card.querySelector('.ex-del').onclick=()=>{draft.entries.splice(ei,1);workoutScreen()};
-  const sets=$(`<div class="sets"></div>`);
-  en.sets.forEach((s,si)=>sets.append(setRow(en,s,si)));
-  card.append(sets);
-  const add=$(`<button class="addset">+ série</button>`);
-  add.onclick=()=>{en.sets.push({weight:'',reps:''});workoutScreen()};
-  card.append(add);
-  return card;
-}
-function setRow(en,s,si){
-  const row=$(`<div class="set-row"><span class="snum">${si+1}</span></div>`);
-  const w=$(`<input type="number" inputmode="decimal" placeholder="váha" value="${s.weight}">`);
-  w.oninput=()=>s.weight=w.value;
-  const r=$(`<input type="number" inputmode="numeric" placeholder="opak." value="${s.reps}">`);
-  r.oninput=()=>s.reps=r.value;
-  row.append(w,$(`<span class="unit">kg</span>`),r,$(`<span class="unit">×</span>`));
-  const rm=$(`<button class="srm" title="odebrat sérii">✕</button>`);
-  rm.onclick=()=>{en.sets.splice(si,1);if(!en.sets.length)en.sets.push({weight:'',reps:''});workoutScreen()};
-  row.append(rm);
-  return row;
-}
-function addExercise(){
-  const d=$(`<dialog><h3>Přidat cvik</h3><input id="exn" placeholder="Název cviku" autocomplete="off"><input id="ext" placeholder="Cíl (např. 3×10) – volitelné" autocomplete="off"><div class="drow"><button class="no" id="c">Zrušit</button><button class="ok" id="o">Přidat</button></div></dialog>`);
-  document.body.append(d);d.showModal();
-  d.querySelector('#c').onclick=()=>{d.close();d.remove()};
-  d.querySelector('#o').onclick=()=>{const n=d.querySelector('#exn').value.trim();if(!n)return;
-    draft.entries.push({exercise:n,target:d.querySelector('#ext').value.trim(),sets:[{weight:'',reps:''}]});
-    d.close();d.remove();workoutScreen()};
-}
-function saveWorkout(){
-  // odstran prazdne serie, nech jen cviky s aspon necim
-  draft.entries.forEach(e=>e.sets=e.sets.filter(s=>s.weight||s.reps));
-  draft.entries=draft.entries.filter(e=>e.sets.length);
-  if(!draft.entries.length){if(!confirm('Trénink je prázdný. Přesto uložit?')){workoutScreen();return}}
-  db.workouts.push(draft);db.workouts.sort((a,b)=>a.date.localeCompare(b.date));save(db);home();
-}
+function renderAll(){
+  const L=W();$("wk").innerHTML=`Vše naplánované<small>${L.length} ${L.length===1?"trénink":L.length>1&&L.length<5?"tréninky":"tréninků"}</small>`;
+  $("tot").style.display=$("sports").style.display="none";
+  const td=iso(new Date()),days=match([...new Set(L.map(w=>w.date))],AA),wks={};
+  L.forEach(w=>{const k=iso(monday(parse(w.date)));(wks[k]=wks[k]||[]).push(w)});
+  const keys=Object.keys(wks).sort().reverse();
+  if(!keys.length){$("days").innerHTML='<div class="empty"><b>Zatím tu nic není.</b></div>';return}
+  $("days").innerHTML=keys.map(k=>{const m=parse(k),list=wks[k].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.order||0)-(b.order||0));
+    let p=0,ok=0;const rows=list.map(w=>{p+=+w.dur||0;const a=days[w.date]?.plan.find(x=>x.w.id===w.id)?.a;if(a||w.done)ok++;const dt=parse(w.date);
+      return `<button class="lr" data-id="${esc(w.id)}"><span class="d">${DN[(dt.getDay()+6)%7]} ${dm(dt)}</span>${icon(w.sport)}<span class="t">${esc(w.title||SP[w.sport]?.n)}<small>${esc([w.dur?hm(w.dur)+" h":"",w.dist?w.dist+" km":""].filter(Boolean).join(" · "))}</small></span>${status(w,a,w.date,td)}</button>`}).join("");
+    return `<button class="wkh" data-wk="${k}"><b class="num">${dm(m)} – ${dm(addD(m,6))} ${addD(m,6).getFullYear()}${k===iso(monday(new Date()))?" · tento týden":""}</b><span>${hm(p)} h · splněno ${ok}/${list.length} ›</span></button>${rows}`}).join("")}
 
-// ---------- Render: Detail ----------
-function detail(id){
-  const w=db.workouts.find(x=>x.id===id);if(!w)return home();
-  const app=document.getElementById('app');app.innerHTML='';
-  app.append($(`<button class="back" id="bk">‹ Zpět</button>`));
-  app.append($(`<header><h1>${w.title}</h1></header>`));
-  app.append($(`<div class="muted" style="margin-bottom:1rem">${dayName(w.date)} ${fmtDate(w.date)}</div>`));
-  w.entries.forEach(e=>{
-    const c=$(`<div class="det-ex"><div class="dn">${e.exercise}</div></div>`);
-    const chips=$(`<div class="det-sets"></div>`);
-    e.sets.forEach(s=>chips.append($(`<span class="chip"><b>${s.weight||'–'}</b> kg × ${s.reps||'–'}</span>`)));
-    c.append(chips);
-    const hist=historyFor(e.exercise);
-    if(hist.length>1){
-      const mx=Math.max(...hist);
-      const prog=$(`<div class="prog"></div>`);
-      hist.slice(-12).forEach(v=>prog.append($(`<div class="b" style="height:${Math.round(v/mx*100)}%"></div>`)));
-      c.append($(`<div class="muted" style="margin-top:.6rem">Progrese max. váhy (${hist.length} tréninků, max ${mx} kg):</div>`));
-      c.append(prog);
-    }
-    app.append(c);
-  });
-  const del=$(`<button class="addex" style="color:var(--danger);border-color:var(--danger)">Smazat tento trénink</button>`);
-  del.onclick=()=>{if(confirm('Opravdu smazat tento trénink?')){db.workouts=db.workouts.filter(x=>x.id!==id);save(db);home()}};
-  app.append(del);
-  document.getElementById('bk').onclick=home;
-}
+$("days").addEventListener("click",e=>{if(suppress){suppress=false;return}
+  const h=e.target.closest(".wkh");if(h){go(parse(h.dataset.wk));return}
+  const b=e.target.closest("[data-id],[data-act]");if(!b)return;
+  if(b.dataset.id){const w=W().find(x=>x.id===b.dataset.id);if(w)detail(w)}
+  else{const a=A.find(x=>x.id===b.dataset.act);if(a)actDetail(a)}});
+$("days").addEventListener("contextmenu",e=>{if(e.target.closest(".card[data-id]"))e.preventDefault()});
 
-// ---------- Data dialog ----------
-function dataDialog(){
-  const d=$(`<dialog><h3>Data & záloha</h3>
-    <p class="muted">Data jsou uložená jen v tomto prohlížeči. Exportuj si zálohu a přenes ji mezi zařízeními.</p>
-    <div class="drow" style="margin-top:1rem"><button class="ok" id="exp">⬇ Export JSON</button></div>
-    <div class="drow"><button class="no" id="imp">⬆ Import JSON</button></div>
-    <div class="drow" style="margin-top:1.3rem"><button class="no danger" id="wipe">Smazat všechna data</button></div>
-    <div class="drow" style="margin-top:1.3rem"><button class="no" id="cl">Zavřít</button></div></dialog>`);
-  document.body.append(d);d.showModal();
-  d.querySelector('#cl').onclick=()=>{d.close();d.remove()};
-  d.querySelector('#exp').onclick=()=>{
-    const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='gymlog-'+new Date().toISOString().slice(0,10)+'.json';a.click();
-  };
-  d.querySelector('#imp').onclick=()=>{
-    const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
-    inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();
-      rd.onload=()=>{try{const data=JSON.parse(rd.result);if(!data.workouts)throw 0;
-        if(confirm('Nahradit současná data importovanými? ('+data.workouts.length+' tréninků)')){db=data;save(db);d.close();d.remove();home()}}
-        catch(e){alert('Neplatný soubor.')}};rd.readAsText(f)};
-    inp.click();
-  };
-  d.querySelector('#wipe').onclick=()=>{if(confirm('Smazat VŠECHNA data? Nevratné.')){db={workouts:[]};save(db);d.close();d.remove();home()}};
-}
+/* ---------- drag & drop ---------- */
+let drag=null,raf=0;
+$("days").addEventListener("pointerdown",e=>{const c=e.target.closest(".card[data-id]");if(!c||e.button>0||view!=="week"||!tok())return;
+  drag={c,id:c.dataset.id,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,pid:e.pointerId,on:false,touch:e.pointerType!=="mouse"};
+  if(drag.touch)drag.t=setTimeout(startDrag,380)});
+function startDrag(){if(!drag)return;const r=drag.c.getBoundingClientRect();drag.on=true;drag.ox=drag.x-r.left;drag.oy=drag.y-r.top;
+  const g=drag.c.cloneNode(true);g.classList.add("ghost");g.style.width=r.width+"px";document.body.appendChild(g);drag.g=g;drag.c.classList.add("dragging");
+  try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}moveDrag();loop()}
+function moveDrag(){const d=drag;d.g.style.transform=`translate(${d.cx-d.ox}px,${d.cy-d.oy}px) rotate(-1.5deg)`;
+  const t=document.elementFromPoint(d.cx,d.cy)?.closest(".day[data-d]");
+  document.querySelectorAll(".day.drop").forEach(x=>{if(x!==t)x.classList.remove("drop")});if(t)t.classList.add("drop");d.target=t?.dataset.d||null}
+function loop(){if(!drag?.on)return;const y=drag.cy,h=innerHeight;if(y<70)scrollBy(0,-12);else if(y>h-70)scrollBy(0,12);moveDrag();raf=requestAnimationFrame(loop)}
+addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.pid)return;drag.cx=e.clientX;drag.cy=e.clientY;
+  if(!drag.on){const m=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);if(drag.touch){if(m>10){clearTimeout(drag.t);drag=null}}else if(m>6)startDrag()}});
+document.addEventListener("touchmove",e=>{if(drag?.on)e.preventDefault()},{passive:false});
+function endDrag(drop){if(!drag)return;const d=drag;drag=null;clearTimeout(d.t);cancelAnimationFrame(raf);
+  if(!d.on)return;suppress=true;setTimeout(()=>suppress=false,400);d.g.remove();d.c.classList.remove("dragging");
+  document.querySelectorAll(".day.drop").forEach(x=>x.classList.remove("drop"));
+  const w=W().find(x=>x.id===d.id);if(drop&&w&&d.target&&d.target!==w.date)moveTo(w,d.target)}
+addEventListener("pointerup",e=>{if(drag&&e.pointerId===drag.pid)endDrag(true)});
+addEventListener("pointercancel",e=>{if(drag&&e.pointerId===drag.pid)endDrag(false)});
+const moveTo=(w,date)=>upd(w.id,{date},`Přesun: ${w.title} → ${date}`).catch(()=>{});
 
-home();
+/* ---------- sheet ---------- */
+const ov=$("ov"),sh=$("sh");
+const close=()=>{ov.classList.remove("open");open=null};
+ov.addEventListener("click",e=>{if(e.target===ov)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const head=(t,sub)=>`<div class="shh"><span class="meta">${sub}</span><button class="x" id="cx" aria-label="Zavřít">✕</button></div><h2>${esc(t)}</h2>`;
+const watts=z=>ath().ftp&&z>0?`${Math.round(ath().ftp*ZP[z][0]/100)}–${Math.round(ath().ftp*ZP[z][1]/100)} W`:"";
+const stravaLink=a=>/^\d+$/.test(a.id)?`<a href="https://www.strava.com/activities/${a.id}" target="_blank" rel="noopener" style="color:var(--strava);font-weight:600">Otevřít ve Stravě →</a>`:"";
+const msg=(t,ok)=>{const m=$("ms")||$("gm");if(m){m.style.color=ok?"var(--ok)":"";m.textContent=t}};
+function detail(w){open=w.id;const d=parse(w.date),a=match([w.date],view==="all"?AA:A)[w.date]?.plan.find(p=>p.w.id===w.id)?.a,mo=monday(d);
+  sh.innerHTML=head(w.title||SP[w.sport]?.n,`${esc(SP[w.sport]?.n||"")} · ${DN[(d.getDay()+6)%7]} ${dm(d)}`)
+  +`<div class="meta">${esc([w.dur?hm(w.dur)+" h":"",w.dist?w.dist+" km":"",w.tss?w.tss+" TSS":""].filter(Boolean).join(" · "))}</div>`
+  +prof(w.steps,"bigp")
+  +(w.steps?.length?`<ul class="steps">${w.steps.map(s=>{const z=Math.min(6,Math.max(1,+s.z||1));return `<li><span class="num">${esc(s.d)}′</span><span class="zt" style="background:${ZC[z]}">Z${z}</span><span>${esc(s.t||"")}${w.sport==="bike"&&watts(z)?` <span class="meta">(${watts(z)})</span>`:""}</span></li>`}).join("")}</ul>`:"")
+  +(w.desc?`<div class="desc">${esc(w.desc)}</div>`:"")
+  +(a?`<div class="box"><h3 style="color:var(--strava)">Strava: ${esc(a.name)}</h3><div class="sv" style="margin:0 0 6px">${actLine(a)}</div>${stravaLink(a)}</div>`:"")
+  +(w.sport==="strength"?'<div id="gym"></div>':"")
+  +`<label>Přesunout na den</label><div class="mv">${[...Array(7)].map((_,i)=>{const x=addD(mo,i),s=iso(x);return `<button data-mv="${s}" aria-current="${s===w.date}">${DN[i]}<small>${dm(x)}</small></button>`}).join("")}</div>
+  <label for="md">nebo jiné datum</label><input type="date" id="md" value="${esc(w.date)}">
+  <label for="nt">Moje poznámka / pocit</label><textarea id="nt" placeholder="Jak to šlo? Claude si to přečte.">${esc(w.note||"")}</textarea>
+  <div class="row"><button class="btn pri" id="sv">Uložit poznámku</button>${a?"":`<button class="btn" id="dn">${w.done?"Zrušit ✓":"Označit jako hotové"}</button>`}<button class="btn" id="ed">Upravit</button><button class="btn del" id="dl">Smazat</button></div><div class="msg" id="ms"></div>`;
+  ov.classList.add("open");$("cx").onclick=close;
+  if(w.sport==="strength"){gymInit(w);$("gym").innerHTML=gymHTML(w);gymBind(w)}
+  sh.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{if(b.dataset.mv!==w.date){moveTo(w,b.dataset.mv);close()}});
+  $("md").onchange=()=>{const v=$("md").value;if(v&&v!==w.date){moveTo(w,v);close()}};
+  $("sv").onclick=()=>upd(w.id,{note:$("nt").value},"Poznámka: "+w.title).then(()=>msg("Poznámka uložena.",1),e=>msg(e.message));
+  if($("dn"))$("dn").onclick=()=>{upd(w.id,{done:!w.done},(w.done?"Zrušeno: ":"Hotovo: ")+w.title).catch(()=>{});close()};
+  $("ed").onclick=()=>edit(w);
+  let arm=false;$("dl").onclick=()=>{if(!arm){arm=true;$("dl").textContent="Opravdu smazat?";return}
+    commit(D=>{D.workouts=D.workouts.filter(x=>x.id!==w.id)},"Smazán trénink: "+w.title).catch(()=>{});close()}}
+function actDetail(a){sh.innerHTML=head(a.name,"Strava · "+esc(a.start_local.slice(0,16).replace("T"," ")))+`<div class="sv" style="font-size:16px">${actLine(a)}</div><p>${stravaLink(a)}</p>`;
+  ov.classList.add("open");$("cx").onclick=close}
+
+/* ---------- gym log ---------- */
+const nrm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim();
+const setN=t=>{const m=String(t||"").match(/^(\d+)\s*[×x]/);return m?Math.min(8,+m[1]):3};
+const filled=s=>(s||[]).filter(x=>x.weight||x.reps);
+const fmtSet=x=>(x.weight?String(x.weight).replace(".",",")+" kg":"")+(x.weight&&x.reps?" × ":"")+(x.reps?x.reps:"");
+function lastFor(name,w){let best=null;const k=nrm(name);
+  W().forEach(o=>{if(o.id===w.id||o.date>w.date||!Array.isArray(o.log))return;const e=o.log.find(x=>nrm(x.exercise)===k&&filled(x.sets).length);
+    if(e&&(!best||o.date>best.date))best={date:o.date,sets:filled(e.sets)}});return best}
+function maxHist(name){const k=nrm(name);return W().filter(o=>Array.isArray(o.log)).sort((a,b)=>a.date<b.date?-1:1).map(o=>{const e=o.log.find(x=>nrm(x.exercise)===k);return e?Math.max(0,...(e.sets||[]).map(x=>+String(x.weight).replace(",",".")||0)):0}).filter(Boolean).slice(-6)}
+let gd=null;
+function gymInit(w){gd=(Array.isArray(w.log)&&w.log.length?w.log:(w.exercises||[]).map(e=>({exercise:e.n,target:e.t,sets:[...Array(setN(e.t))].map(()=>({weight:"",reps:""}))}))).map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),sets:(e.sets||[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}))}
+function gymHTML(w){return `<div class="gymh"><h3>Zápis vah</h3><span class="meta">${filled(gd.flatMap(e=>e.sets)).length} sérií</span></div>`+gd.map((e,ei)=>{const l=lastFor(e.exercise,w),mh=maxHist(e.exercise);
+  return `<div class="ex"><div class="exh"><b>${esc(e.exercise)}</b><span class="meta">${esc(e.target)}</span></div>
+  <div class="last">${l?`Minule ${esc(dm(parse(l.date)))}: ${esc(l.sets.map(fmtSet).join(" · "))}`:"Zatím bez záznamu"}${mh.length>1?` · max: ${esc(mh.join(" → "))} kg`:""}</div>
+  ${e.sets.map((x,si)=>`<div class="srow"><span>${si+1}.</span><input inputmode="decimal" data-g="${ei}.${si}.weight" value="${esc(x.weight)}" placeholder="${esc(l?.sets[si]?.weight||"kg")}" aria-label="Váha kg"><span>kg ×</span><input inputmode="numeric" data-g="${ei}.${si}.reps" value="${esc(x.reps)}" placeholder="${esc(l?.sets[si]?.reps||"op.")}" aria-label="Opakování"><button class="rm" data-rm="${ei}.${si}" aria-label="Odebrat sérii">✕</button></div>`).join("")}
+  <button class="adds" data-add="${ei}">+ série</button></div>`}).join("")
+  +`<div class="g2" style="align-items:end"><div><label for="nx">Přidat cvik</label><input id="nx" placeholder="název cviku"></div><div><button class="btn" id="nxb" style="width:100%">Přidat</button></div></div>
+  <div class="row"><button class="btn pri" id="gs">Uložit váhy</button></div><div class="msg" id="gm"></div>`}
+function gymBind(w){const box=$("gym"),re=()=>{box.innerHTML=gymHTML(w);gymBind(w)};
+  box.querySelectorAll("[data-g]").forEach(i=>i.oninput=()=>{const[a,b,f]=i.dataset.g.split(".");gd[a].sets[b][f]=i.value.trim()});
+  box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const e=gd[b.dataset.add],p=e.sets[e.sets.length-1];e.sets.push({weight:p?.weight||"",reps:p?.reps||""});re()});
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.rm.split(".");gd[a].sets.splice(c,1);re()});
+  $("nxb").onclick=()=>{const n=$("nx").value.trim();if(!n)return;gd.push({exercise:n,target:"",sets:[{weight:"",reps:""},{weight:"",reps:""},{weight:"",reps:""}]});re()};
+  $("gs").onclick=()=>{const log=gd.map(e=>({...e,sets:e.sets.map(x=>({weight:x.weight.replace(",","."),reps:x.reps}))})),any=filled(log.flatMap(e=>e.sets)).length>0;
+    $("gm").style.color="";$("gm").textContent="Ukládám…";
+    upd(w.id,any?{log,done:true}:{log},"Váhy: "+w.title).then(()=>{$("gm").style.color="var(--ok)";$("gm").textContent="Uloženo"+(any?" · trénink označen jako hotový.":".")},e=>{$("gm").textContent=e.message})}}
+
+/* ---------- edit ---------- */
+const stepsTxt=s=>(s||[]).map(x=>`${x.d} Z${x.z} ${x.t||""}`.trim()).join("\n");
+function edit(w){if(!tok()){openSettings("Pro úpravy vlož GitHub klíč.");return}
+  const n=!w,now=new Date();w=w||{date:iso(view==="week"&&(now<wk||now>addD(wk,7))?wk:now),sport:"bike",title:"",dur:60,steps:[]};
+  sh.innerHTML=head(n?"Nový trénink":"Upravit trénink","")
+  +`<form id="f"><div class="g2"><div><label for="fd">Datum</label><input type="date" id="fd" required value="${esc(w.date)}"></div>
+  <div><label for="fs">Sport</label><select id="fs">${Object.entries(SP).map(([k,o])=>`<option value="${k}"${k===w.sport?" selected":""}>${o.n}</option>`).join("")}</select></div></div>
+  <label for="ft">Název</label><input id="ft" required value="${esc(w.title)}" placeholder="např. Sweet spot 3×12′">
+  <div class="g2"><div><label for="fu">Délka (min)</label><input id="fu" type="number" min="0" inputmode="numeric" value="${esc(w.dur??"")}"></div>
+  <div><label for="fk">Vzdálenost (km)</label><input id="fk" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(w.dist??"")}"></div></div>
+  <label for="fp">Intervaly</label><textarea id="fp" placeholder="15 Z2 rozjetí&#10;12 Z4 sweet spot&#10;5 Z1 volno">${esc(stepsTxt(w.steps))}</textarea>
+  <div class="hint">Jeden řádek = minuty, zóna (Z1–Z6), popis.</div>
+  <label for="fe">Cviky (pro posilovnu)</label><textarea id="fe" placeholder="Zadní dřep | 4×5&#10;Rumunský mrtvý tah | 3×6">${esc((w.exercises||[]).map(e=>e.n+(e.t?" | "+e.t:"")).join("\n"))}</textarea>
+  <div class="hint">Jeden řádek = cvik | cíl (série×opakování).</div>
+  <label for="fx">Popis</label><textarea id="fx">${esc(w.desc||"")}</textarea>
+  <div class="row"><button class="btn pri" type="submit">${n?"Přidat":"Uložit"}</button><button class="btn" type="button" id="cn">Zrušit</button></div><div class="msg" id="ms"></div></form>`;
+  ov.classList.add("open");$("cx").onclick=close;$("cn").onclick=close;
+  $("f").onsubmit=e=>{e.preventDefault();
+    const steps=$("fp").value.split("\n").map(l=>l.trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:min|′|')?\s+Z?([1-6])\b\s*(.*)$/i)).filter(Boolean).map(m=>({d:+m[1].replace(",","."),z:+m[2],t:m[3]}));
+    const exercises=$("fe").value.split("\n").map(l=>l.split("|")).filter(p=>p[0].trim()).map(p=>({n:p[0].trim(),t:(p[1]||"").trim()}));
+    const data={...w,exercises,date:$("fd").value,sport:$("fs").value,title:$("ft").value.trim(),dur:+$("fu").value||steps.reduce((a,s)=>a+s.d,0),steps,desc:$("fx").value};
+    const km=parseFloat($("fk").value);if(km>0)data.dist=km;else delete data.dist;
+    if(n)data.id="w"+Date.now().toString(36);
+    commit(D=>{const i=D.workouts.findIndex(x=>x.id===data.id);if(i<0)D.workouts.push(data);else D.workouts[i]=data},(n?"Nový":"Upraven")+" trénink: "+data.title).catch(()=>{});close()}}
+$("add").onclick=()=>edit(null);
+
+/* ---------- settings ---------- */
+function gymlogLocal(){try{const d=JSON.parse(localStorage.getItem("gymlog_v1"));return Array.isArray(d?.workouts)?d.workouts:[]}catch(_){return[]}}
+function importGym(list){const items=[];
+  for(const g of list){const id="gl"+String(g.id??"").replace(/[^0-9A-Za-z]/g,"").slice(0,40),date=String(g.date||"").slice(0,10);
+    if(id==="gl"||!/^\d{4}-\d\d-\d\d$/.test(date)||!Array.isArray(g.entries))continue;
+    items.push({id,date,sport:"strength",title:String(g.title||"Posilovna")+" (GymLog)",dur:60,done:true,src:"GymLog",
+      log:g.entries.map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),sets:(Array.isArray(e.sets)?e.sets:[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}))})}
+  if(!items.length)return Promise.resolve(0);
+  return commit(D=>{items.forEach(it=>{const i=D.workouts.findIndex(x=>x.id===it.id);if(i<0)D.workouts.push(it);else D.workouts[i]=it})},`Import z GymLogu (${items.length})`).then(()=>items.length)}
+function openSettings(note){const gl=gymlogLocal(),cfg={gh:tok()||"",id:ST.id()||"",sec:ST.sec()||"",rt:ST.rt()||""};
+  sh.innerHTML=head("Nastavení","")+(note?`<div class="msg">${esc(note)}</div>`:"")
+  +`<div class="box"><h3>GitHub – ukládání</h3><div class="hint">Bez klíče je aplikace jen pro čtení. Klíč: github.com → Settings → Developer settings → Fine-grained tokens → repozitář <b>aivos/gym</b>, oprávnění Contents: Read and write.</div>
+   <label for="sg">GitHub klíč</label><input id="sg" type="password" autocomplete="off" value="${esc(cfg.gh)}" placeholder="github_pat_…"></div>
+  <div class="box"><h3>Strava</h3><div class="hint">strava.com/settings/api → Authorization Callback Domain: <b>${esc(location.hostname)}</b></div>
+   <div class="g2"><div><label for="si">Client ID</label><input id="si" inputmode="numeric" value="${esc(cfg.id)}"></div><div><label for="ss">Client Secret</label><input id="ss" type="password" autocomplete="off" value="${esc(cfg.sec)}"></div></div>
+   <div class="row"><button class="btn" id="sc">${cfg.rt?"Znovu připojit Stravu":"Připojit Stravu"}</button>${cfg.rt?'<button class="btn del" id="sd">Odpojit</button>':""}</div></div>
+  <div class="row"><button class="btn pri" id="sok">Uložit nastavení</button></div><div class="msg" id="ms"></div>
+  <div class="box"><h3>Jiné zařízení</h3><div class="hint">Zkopíruj nastavení a vlož ho na druhém zařízení. Obsahuje tvé klíče – posílej jen sobě.</div>
+   <div class="row"><button class="btn" id="cp">Kopírovat nastavení</button></div><label for="pi">Vložit nastavení</label><textarea id="pi" placeholder="sem vlož zkopírovaný kód"></textarea><div class="row"><button class="btn" id="pb">Použít</button></div></div>
+  <div class="box"><h3>Import z GymLogu</h3>${gl.length?`<div class="hint">V tomto prohlížeči je ${gl.length} tréninků ze starého GymLogu.</div><div class="row"><button class="btn" id="gli">Importovat ${gl.length} tréninků</button></div>`:'<div class="hint">V tomto prohlížeči žádná data GymLogu nejsou. Můžeš nahrát exportovaný JSON.</div>'}
+   <div class="imp"><label for="glf">Nahrát GymLog JSON</label><input type="file" id="glf" accept=".json,application/json" hidden></div><div class="msg" id="glm"></div></div>`;
+  ov.classList.add("open");$("cx").onclick=close;
+  const save=()=>{LS.set("gh_token",$("sg").value.trim());const id=$("si").value.trim(),sec=$("ss").value.trim();
+    if(id!==ST.id()||sec!==ST.sec()){LS.set("st_id",id);LS.set("st_sec",sec)}setSync();render()};
+  $("sok").onclick=()=>{save();msg("Uloženo.",1);loadStrava(view==="all")};
+  $("sc").onclick=()=>{save();if(!ST.id()||!ST.sec()){msg("Vyplň Client ID a Client Secret.");return}
+    location.href=`https://www.strava.com/oauth/authorize?client_id=${encodeURIComponent(ST.id())}&response_type=code&redirect_uri=${encodeURIComponent(redirect())}&approval_prompt=auto&scope=activity:read_all`};
+  if($("sd"))$("sd").onclick=()=>{["st_rt","st_at","st_exp"].forEach(k=>LS.set(k,null));A=[];AA=[];loadStrava(false);openSettings()};
+  $("cp").onclick=async()=>{const c=b64e(JSON.stringify({gh:tok(),id:ST.id(),sec:ST.sec(),rt:ST.rt()}));try{await navigator.clipboard.writeText(c);msg("Zkopírováno.",1)}catch(_){$("pi").value=c;$("pi").select();msg("Kód je v poli níže – zkopíruj ho ručně.")}};
+  $("pb").onclick=()=>{try{const c=JSON.parse(b64d($("pi").value.trim()));if(c.gh)LS.set("gh_token",c.gh);if(c.id)LS.set("st_id",c.id);if(c.sec)LS.set("st_sec",c.sec);if(c.rt){LS.set("st_rt",c.rt);LS.set("st_at",null)}
+    openSettings();msg("Nastavení načteno.",1);loadStrava(view==="all")}catch(_){msg("Kód se nepodařilo přečíst.")}};
+  const gm=t=>$("glm")&&($("glm").textContent=t);
+  if($("gli"))$("gli").onclick=()=>{gm("Importuji…");importGym(gl).then(n=>gm(`Hotovo – importováno ${n} tréninků.`),e=>gm(e.message))};
+  $("glf").onchange=async()=>{const f=$("glf").files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d?.workouts))throw 0;gm("Importuji…");importGym(d.workouts).then(n=>gm(`Hotovo – importováno ${n} tréninků.`),e=>gm(e.message))}catch(_){gm("Soubor se nepodařilo načíst – je to export z GymLogu?")}};
+}
+$("gear").onclick=()=>openSettings();
+
+/* ---------- start ---------- */
+render();
+(async()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.get("code")||q.get("error")){history.replaceState(null,"",location.pathname+location.hash);
+    if(q.get("code"))try{await stExchange(q.get("code"))}catch(e){stravaMsg="Připojení Stravy selhalo: "+e.message}
+    else stravaMsg="Připojení Stravy bylo zrušeno."}
+  await loadData();render();loadStrava(view==="all");
+  const refresh=async()=>{if(saving||drag||document.hidden)return;const old=SHA;await loadData();if(SHA!==old)render()};
+  setInterval(refresh,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){refresh();stCache={};loadStrava(view==="all")}});
+})();
+}
 </script>
 </body>
 </html>

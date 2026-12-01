@@ -1,0 +1,286 @@
+{
+ "version": 1,
+ "athlete": {
+  "ftp": 255,
+  "lthrBike": 163,
+  "lthrRun": 170,
+  "weight": 84
+ },
+ "workouts": [
+  {
+   "id": "w20261130a",
+   "date": "2026-11-30",
+   "desc": "Prohozeno s posilovnou (logistika).\nVolně v Z2, kadence 80+.",
+   "dist": 7,
+   "dur": 45,
+   "order": 1,
+   "sport": "run",
+   "steps": [
+    {
+     "d": 10,
+     "t": "rozklus",
+     "z": 1
+    },
+    {
+     "d": 30,
+     "t": "volně, TF 120–148",
+     "z": 2
+    },
+    {
+     "d": 5,
+     "t": "vyklus",
+     "z": 1
+    }
+   ],
+   "title": "Běh 7 km volně"
+  },
+  {
+   "id": "w20261201a",
+   "date": "2026-12-01",
+   "desc": "Zahřátí: 5 min veslo nebo kolo, mobilita kyčlí a kotníků\n\nZadní dřep 4×5 (2–3 opakování v rezervě)\nRumunský mrtvý tah 3×6\nBulharský dřep 3×6 na nohu\nExcentrický step-down z bedny 3×8 na nohu, 3 s dolů – příprava na seběhy (Sedmička)\nVýpony na jedné noze 3×12\nCore: pallof press 3×10, dead bug 3×8\n\nPauzy 2–3 min u velkých cviků. Technika před vahou.",
+   "dur": 60,
+   "exercises": [
+    {
+     "n": "Zadní/goblet dřep",
+     "t": "4×5"
+    },
+    {
+     "n": "Rumunský mrtvý tah",
+     "t": "3×6"
+    },
+    {
+     "n": "Bulharský dřep",
+     "t": "3×6/noha"
+    },
+    {
+     "n": "Excentrický step-down z bedny",
+     "t": "3×8/noha · 3 s dolů"
+    },
+    {
+     "n": "Výpony na jedné noze",
+     "t": "3×12/noha"
+    },
+    {
+     "n": "Pallof press",
+     "t": "3×10/strana"
+    },
+    {
+     "n": "Dead bug",
+     "t": "3×8"
+    }
+   ],
+   "order": 1,
+   "sport": "strength",
+   "steps": [
+    {
+     "d": 10,
+     "t": "zahřátí + mobilita kyčlí a kotníků",
+     "z": 1
+    },
+    {
+     "d": 40,
+     "t": "hlavní silová část",
+     "z": 3
+    },
+    {
+     "d": 10,
+     "t": "core",
+     "z": 2
+    }
+   ],
+   "title": "Posilovna A – síla nohou + seběhy"
+  },
+  {
+   "id": "w20261202a",
+   "date": "2026-12-02",
+   "desc": "Trenažér (Direto). Řiď se watty, ne tepem.\nTempo úseky mají být „pracovní, ale pod kontrolou“.",
+   "dur": 65,
+   "order": 1,
+   "sport": "bike",
+   "steps": [
+    {
+     "d": 10,
+     "t": "rozjetí",
+     "z": 1
+    },
+    {
+     "d": 10,
+     "t": "165–185 W",
+     "z": 2
+    },
+    {
+     "d": 8,
+     "t": "tempo 210–225 W, kadence 88–92",
+     "z": 3
+    },
+    {
+     "d": 4,
+     "t": "volně",
+     "z": 1
+    },
+    {
+     "d": 8,
+     "t": "tempo 210–225 W",
+     "z": 3
+    },
+    {
+     "d": 4,
+     "t": "volně",
+     "z": 1
+    },
+    {
+     "d": 8,
+     "t": "tempo 210–225 W",
+     "z": 3
+    },
+    {
+     "d": 8,
+     "t": "165–185 W",
+     "z": 2
+    },
+    {
+     "d": 5,
+     "t": "vyjetí",
+     "z": 1
+    }
+   ],
+   "title": "ROUVY – Z2 + 3×8′ tempo"
+  },
+  {
+   "id": "w20261203a",
+   "date": "2026-12-03",
+   "desc": "Celkem cca 1 800 m.\nNa 200kách drž stejné tempo – poslední nesmí být pomalejší než první.",
+   "dist": 1.8,
+   "dur": 50,
+   "order": 1,
+   "sport": "swim",
+   "steps": [
+    {
+     "d": 8,
+     "t": "300 m rozplavání",
+     "z": 1
+    },
+    {
+     "d": 12,
+     "t": "6×50 m technická cvičení (catch-up, jednoruč)",
+     "z": 2
+    },
+    {
+     "d": 22,
+     "t": "4×200 m @ 2:15/100 m, pauza 30 s",
+     "z": 3
+    },
+    {
+     "d": 8,
+     "t": "300 m vyplavání",
+     "z": 1
+    }
+   ],
+   "title": "Plavání 1 800 m – technika + 4×200"
+  },
+  {
+   "id": "w20261203b",
+   "date": "2026-12-03",
+   "desc": "Přítahy kladky nebo shyby 4×6\nTlak jednoruč s jednoručkou 3×8\nVeslování v předklonu 3×8\nFace pull 3×15, vnější rotace s gumou 2×15 (ramena na plavání)\nHip thrust 3×8\nBoční plank 3×30 s, Copenhagen plank 2×20 s\n\nNohy jen lehce – v sobotu jdeš do hor.",
+   "dur": 45,
+   "exercises": [
+    {
+     "n": "Přítahy / veslování (nebo shyby)",
+     "t": "4×6"
+    },
+    {
+     "n": "Tlak jednoruč s jednoručkou",
+     "t": "3×8"
+    },
+    {
+     "n": "Veslování v předklonu",
+     "t": "3×8"
+    },
+    {
+     "n": "Vnější rotace + face pull (guma)",
+     "t": "3×15"
+    },
+    {
+     "n": "Hip thrust",
+     "t": "3×8"
+    },
+    {
+     "n": "Side plank",
+     "t": "3×30s/strana"
+    },
+    {
+     "n": "Copenhagen plank",
+     "t": "2×20s/strana"
+    }
+   ],
+   "order": 2,
+   "sport": "strength",
+   "steps": [
+    {
+     "d": 8,
+     "t": "zahřátí, lopatky",
+     "z": 1
+    },
+    {
+     "d": 30,
+     "t": "silová část",
+     "z": 2
+    },
+    {
+     "d": 7,
+     "t": "stabilita, protažení",
+     "z": 1
+    }
+   ],
+   "title": "Posilovna B – horní tělo + stabilita"
+  },
+  {
+   "id": "w20261205a",
+   "date": "2026-12-05",
+   "desc": "Beskydy podle sněhu – skialp nebo túra.\nNahoru klidně v Z2, dolů vědomě technicky – seběhy jsou tvoje slabina na Sedmičku.\nJídlo a pití s sebou.",
+   "dur": 165,
+   "order": 1,
+   "sport": "other",
+   "steps": [
+    {
+     "d": 165,
+     "t": "výstupy Z2 (TF do 145), sestupy technicky",
+     "z": 2
+    }
+   ],
+   "title": "Hory – skialp nebo túra 2,5–3 h"
+  },
+  {
+   "id": "w20261206a",
+   "date": "2026-12-06",
+   "desc": "Volný běh po rovině, kadence 80+.\nRovinky svižně, ale uvolněně – žádný sprint.",
+   "dist": 8,
+   "dur": 52,
+   "order": 1,
+   "sport": "run",
+   "steps": [
+    {
+     "d": 10,
+     "t": "rozklus",
+     "z": 1
+    },
+    {
+     "d": 33,
+     "t": "volně, TF 120–148",
+     "z": 2
+    },
+    {
+     "d": 4,
+     "t": "4× 20 s rovinky, mezi nimi volně",
+     "z": 5
+    },
+    {
+     "d": 5,
+     "t": "vyklus",
+     "z": 1
+    }
+   ],
+   "title": "Běh 8 km volně + rovinky"
+  }
+ ]
+}
