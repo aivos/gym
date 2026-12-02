@@ -105,6 +105,23 @@ footer>div>div{margin-top:4px}
 .bar2{position:relative;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .bar2 b{position:absolute;inset:0 auto 0 0;border-radius:6px}
 h2.sec{font-size:20px;margin:18px 0 2px}
+.mhead{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 4px}
+.mhead span{text-align:center;font-size:11px;color:var(--mute);font-weight:600}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mcell{min-height:54px;border:1px solid var(--line);border-radius:8px;padding:3px;display:flex;flex-direction:column;gap:3px;background:none;cursor:pointer;text-align:left;color:var(--ink)}
+.mcell.out{opacity:.38}
+.mcell.today{border-color:var(--strava);box-shadow:inset 0 0 0 1px var(--strava)}
+.mcell .md{font-size:12px;font-weight:600;font-family:"Barlow Condensed",sans-serif;line-height:1}
+.mdots{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start}
+.mdot{width:8px;height:8px;border-radius:50%;box-sizing:border-box;flex:0 0 auto}
+.mdot.done{background:var(--c)}
+.mdot.plan{border:1.5px solid var(--c)}
+.mdot.miss{background:var(--c);box-shadow:0 0 0 1.5px var(--miss)}
+.mdot.extra{background:var(--c);opacity:.5;transform:scale(.8)}
+.mmore{font-size:10px;color:var(--mute);font-family:"Barlow Condensed",sans-serif;line-height:8px}
+.mleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--mute)}
+.mleg span{display:inline-flex;align-items:center;gap:5px}
+.mleg .mdot{--c:var(--mute)}
 /* sheet */
 .ov{position:fixed;inset:0;background:rgba(5,9,12,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .ov.open{display:flex}
@@ -173,7 +190,7 @@ textarea{min-height:90px;resize:vertical}
     <h1 id="wk">Tréninkový plán<small>načítám týden…</small></h1>
     <div class="nav"><button class="nb" id="gear" aria-label="Nastavení">⚙</button><button class="nb" id="prev" aria-label="Předchozí týden">‹</button><button class="nb" id="today">Dnes</button><button class="nb" id="next" aria-label="Další týden">›</button></div>
   </div>
-  <div class="tabs"><button class="tab" id="tw" aria-pressed="true">Týden</button><button class="tab" id="ta" aria-pressed="false">Vše naplánované</button><button class="tab" id="ts" aria-pressed="false">Přehled</button></div>
+  <div class="tabs"><button class="tab" id="tw" aria-pressed="true">Týden</button><button class="tab" id="tm" aria-pressed="false">Měsíc</button><button class="tab" id="ta" aria-pressed="false">Vše naplánované</button><button class="tab" id="ts" aria-pressed="false">Přehled</button></div>
   <div class="tot" id="tot"></div>
   <div class="sports" id="sports"></div>
   <div class="conn" id="conn"><i class="dot"></i><span>Strava: připojuji…</span></div>
@@ -280,14 +297,16 @@ async function loadStrava(all){if(!ST.id()||!ST.rt()){stState="off";stravaMsg="S
   render()}
 
 /* ---------- state & routing ---------- */
-let wk=monday(new Date()),view="week",open=null,suppress=false;
+let wk=monday(new Date()),mo=new Date(new Date().getFullYear(),new Date().getMonth(),1),view="week",open=null,suppress=false;
+const addMo=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,1);
 const ath=()=>DATA.athlete||{};
-const readHash=()=>{const h=location.hash;if(h==="#vse"){view="all";return}if(h==="#prehled"){view="stats";return}view="week";const m=h.match(/^#w(\d{4}-\d\d-\d\d)$/);if(m)wk=monday(parse(m[1]))};
+const readHash=()=>{const h=location.hash;if(h==="#vse"){view="all";return}if(h==="#prehled"){view="stats";return}if(h==="#mesic"){view="month";return}view="week";const m=h.match(/^#w(\d{4}-\d\d-\d\d)$/);if(m)wk=monday(parse(m[1]))};
 readHash();addEventListener("hashchange",()=>{readHash();render();loadStrava(view!=="week")});
-const setHash=()=>history.replaceState(null,"",view==="all"?"#vse":view==="stats"?"#prehled":"#w"+iso(wk));
+const setHash=()=>history.replaceState(null,"",view==="all"?"#vse":view==="stats"?"#prehled":view==="month"?"#mesic":"#w"+iso(wk));
 const go=d=>{wk=d;view="week";setHash();A=[];render();loadStrava(false);scrollTo(0,0)};
-$("prev").onclick=()=>go(addD(wk,-7));$("next").onclick=()=>go(addD(wk,7));$("today").onclick=()=>go(monday(new Date()));
-$("tw").onclick=()=>{view="week";setHash();render()};$("ta").onclick=()=>{view="all";setHash();render();loadStrava(true)};$("ts").onclick=()=>{view="stats";setHash();render();loadStrava(true)};
+const goMonth=d=>{mo=new Date(d.getFullYear(),d.getMonth(),1);view="month";setHash();render();loadStrava(true);scrollTo(0,0)};
+$("prev").onclick=()=>view==="month"?goMonth(addMo(mo,-1)):go(addD(wk,-7));$("next").onclick=()=>view==="month"?goMonth(addMo(mo,1)):go(addD(wk,7));$("today").onclick=()=>view==="month"?goMonth(new Date()):go(monday(new Date()));
+$("tw").onclick=()=>{view="week";setHash();render()};$("tm").onclick=()=>{view="month";setHash();render();loadStrava(true)};$("ta").onclick=()=>{view="all";setHash();render();loadStrava(true)};$("ts").onclick=()=>{view="stats";setHash();render();loadStrava(true)};
 
 function match(dates,acts){const days={};dates.forEach(d=>days[d]={plan:[],act:[]});
   W().filter(w=>days[w.date]).sort((a,b)=>(a.order||0)-(b.order||0)).forEach(w=>days[w.date].plan.push({w,a:null}));
@@ -316,16 +335,35 @@ function slug(s){return nrm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").s
 function dl(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 
 function render(){
-  $("tw").setAttribute("aria-pressed",view==="week");$("ta").setAttribute("aria-pressed",view==="all");$("ts").setAttribute("aria-pressed",view==="stats");
-  document.querySelector(".nav").style.visibility=view==="week"?"visible":"hidden";
+  $("tw").setAttribute("aria-pressed",view==="week");$("tm").setAttribute("aria-pressed",view==="month");$("ta").setAttribute("aria-pressed",view==="all");$("ts").setAttribute("aria-pressed",view==="stats");
+  document.querySelector(".nav").style.visibility=(view==="week"||view==="month")?"visible":"hidden";
   const c=$("conn");c.className="conn"+(stState==="ok"?" on":"");c.innerHTML='<i class="dot"></i><span></span>';c.querySelector("span").textContent=stravaMsg||"Strava: načítám…";
   $("leg").innerHTML=ZN.slice(1).map((n,i)=>`<span><i style="background:${ZC[i+1]}"></i>${esc(n)}</span>`).join("");
   const t=ath();$("ath").textContent=[t.ftp?"FTP "+t.ftp+" W":"",t.lthrBike?"LTHR kolo "+t.lthrBike:"",t.lthrRun?"LTHR běh "+t.lthrRun:"",t.weight?t.weight+" kg":""].filter(Boolean).join(" · ");
   if(!saving)setSync();
   if(!loaded){$("days").innerHTML='<div class="empty">Načítám plán…</div>';return}
   if(loadErr){$("days").innerHTML=`<div class="empty"><b>${esc(loadErr)}</b><br>Zkontroluj připojení a obnov stránku.</div>`;return}
-  view==="all"?renderAll():view==="stats"?renderStats():renderWeek()}
+  view==="all"?renderAll():view==="stats"?renderStats():view==="month"?renderMonth():renderWeek()}
 
+const MES=["Leden","Únor","Březen","Duben","Květen","Červen","Červenec","Srpen","Září","Říjen","Listopad","Prosinec"];
+function renderMonth(){
+  $("wk").innerHTML=`${MES[mo.getMonth()]} ${mo.getFullYear()}<small>Plán a plnění měsíce</small>`;
+  $("tot").style.display=$("sports").style.display="none";
+  const first=new Date(mo.getFullYear(),mo.getMonth(),1),start=monday(first),mm=mo.getMonth(),td=iso(new Date());
+  const dim=new Date(mo.getFullYear(),mo.getMonth()+1,0).getDate(),lead=(first.getDay()+6)%7,cells=Math.ceil((lead+dim)/7)*7;
+  const dates=[...Array(cells)].map((_,i)=>iso(addD(start,i))),days=match(dates,AA);
+  let nPlan=0,ok=0,nPast=0,aMin=0;
+  dates.forEach(d=>{if(parse(d).getMonth()!==mm)return;const dd=days[d];dd.plan.forEach(({w,a})=>{nPlan++;const done=!!(a||w.done);if(d<=td){nPast++;if(done)ok++}if(a)aMin+=a.min});dd.act.forEach(a=>aMin+=a.min)});
+  const pct=nPast?Math.round(ok/nPast*100):0;
+  const strip=`<div class="stats" style="margin-bottom:10px"><div><b>${nPlan}</b><span>tréninků</span></div><div><b>${ok}/${nPast}</b><span>splněno</span></div><div><b>${pct}%</b><span>plnění</span></div><div><b>${hm(aMin)}</b><span>odtrénováno (h)</span></div></div>`;
+  const head=`<div class="mhead">${DN.map(x=>`<span>${x}</span>`).join("")}</div>`;
+  const grid=`<div class="mgrid">`+dates.map(d=>{const dt=parse(d),inM=dt.getMonth()===mm,dd=days[d],dots=[];
+    dd.plan.forEach(({w,a})=>{const st=(a||w.done)?"done":(d<td?"miss":"plan");dots.push(`<i class="mdot ${st}" style="--c:${SP[w.sport]?.c||SP.other.c}" title="${esc(w.title||SP[w.sport]?.n||"")}"></i>`)});
+    dd.act.forEach(a=>dots.push(`<i class="mdot extra" style="--c:${SP[a.cat]?.c||SP.other.c}" title="${esc(a.name)} (mimo plán)"></i>`));
+    const more=dots.length>6?`<i class="mmore">+${dots.length-6}</i>`:"";
+    return `<button class="mcell${inM?"":" out"}${d===td?" today":""}" data-wk="${iso(monday(dt))}"><span class="md">${dt.getDate()}</span><span class="mdots">${dots.slice(0,6).join("")}${more}</span></button>`}).join("")+`</div>`;
+  const leg=`<div class="mleg"><span><i class="mdot done"></i>hotovo</span><span><i class="mdot plan"></i>plán</span><span><i class="mdot miss"></i>nesplněno</span><span><i class="mdot extra"></i>mimo plán</span></div>`;
+  $("days").innerHTML=strip+head+grid+leg}
 function renderWeek(){
   const end=addD(wk,6),td=iso(new Date());
   $("wk").innerHTML=`Týden ${dm(wk)} – ${dm(end)} ${end.getFullYear()}<small>Tréninkový plán</small>`;
