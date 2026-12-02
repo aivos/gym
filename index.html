@@ -108,20 +108,23 @@ h2.sec{font-size:20px;margin:18px 0 2px}
 .mhead{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 4px}
 .mhead span{text-align:center;font-size:11px;color:var(--mute);font-weight:600}
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.mcell{min-height:54px;border:1px solid var(--line);border-radius:8px;padding:3px;display:flex;flex-direction:column;gap:3px;background:none;cursor:pointer;text-align:left;color:var(--ink)}
+.mcell{min-height:46px;border:1px solid var(--line);border-radius:8px;padding:3px;display:flex;flex-direction:column;gap:2px;background:none;cursor:pointer;text-align:left;color:var(--ink)}
 .mcell.out{opacity:.38}
 .mcell.today{border-color:var(--strava);box-shadow:inset 0 0 0 1px var(--strava)}
 .mcell .md{font-size:12px;font-weight:600;font-family:"Barlow Condensed",sans-serif;line-height:1}
-.mdots{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start}
-.mdot{width:8px;height:8px;border-radius:50%;box-sizing:border-box;flex:0 0 auto}
-.mdot.done{background:var(--c)}
-.mdot.plan{border:1.5px solid var(--c)}
-.mdot.miss{background:var(--c);box-shadow:0 0 0 1.5px var(--miss)}
-.mdot.extra{background:var(--c);opacity:.5;transform:scale(.8)}
-.mmore{font-size:10px;color:var(--mute);font-family:"Barlow Condensed",sans-serif;line-height:8px}
-.mleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--mute)}
+.mev{display:block;font-size:10px;line-height:1.35;border-radius:3px;padding:0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;border:1px solid transparent;font-weight:500}
+.mev.done{background:var(--c);color:#fff;border-color:var(--c)}
+.mev.plan{color:var(--c);border-color:var(--c)}
+.mev.miss{color:var(--c);border:1px dashed var(--miss)}
+.mev.extra{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);font-style:italic}
+.mmore{display:block;font-size:10px;color:var(--mute);padding:0 3px;font-weight:600}
+.mleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12px;color:var(--mute)}
 .mleg span{display:inline-flex;align-items:center;gap:5px}
-.mleg .mdot{--c:var(--mute)}
+.mleg .lgc{display:inline-block;width:16px;height:11px;border-radius:3px;--c:var(--mute);border:1px solid transparent;vertical-align:-1px;box-sizing:border-box}
+.mleg .lgc.done{background:var(--c);border-color:var(--c)}
+.mleg .lgc.plan{border-color:var(--c)}
+.mleg .lgc.miss{border:1px dashed var(--miss)}
+.mleg .lgc.extra{background:color-mix(in srgb,var(--c) 30%,transparent)}
 /* sheet */
 .ov{position:fixed;inset:0;background:rgba(5,9,12,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .ov.open{display:flex}
@@ -357,12 +360,12 @@ function renderMonth(){
   const pct=nPast?Math.round(ok/nPast*100):0;
   const strip=`<div class="stats" style="margin-bottom:10px"><div><b>${nPlan}</b><span>tréninků</span></div><div><b>${ok}/${nPast}</b><span>splněno</span></div><div><b>${pct}%</b><span>plnění</span></div><div><b>${hm(aMin)}</b><span>odtrénováno (h)</span></div></div>`;
   const head=`<div class="mhead">${DN.map(x=>`<span>${x}</span>`).join("")}</div>`;
-  const grid=`<div class="mgrid">`+dates.map(d=>{const dt=parse(d),inM=dt.getMonth()===mm,dd=days[d],dots=[];
-    dd.plan.forEach(({w,a})=>{const st=(a||w.done)?"done":(d<td?"miss":"plan");dots.push(`<i class="mdot ${st}" style="--c:${SP[w.sport]?.c||SP.other.c}" title="${esc(w.title||SP[w.sport]?.n||"")}"></i>`)});
-    dd.act.forEach(a=>dots.push(`<i class="mdot extra" style="--c:${SP[a.cat]?.c||SP.other.c}" title="${esc(a.name)} (mimo plán)"></i>`));
-    const more=dots.length>6?`<i class="mmore">+${dots.length-6}</i>`:"";
-    return `<button class="mcell${inM?"":" out"}${d===td?" today":""}" data-wk="${iso(monday(dt))}"><span class="md">${dt.getDate()}</span><span class="mdots">${dots.slice(0,6).join("")}${more}</span></button>`}).join("")+`</div>`;
-  const leg=`<div class="mleg"><span><i class="mdot done"></i>hotovo</span><span><i class="mdot plan"></i>plán</span><span><i class="mdot miss"></i>nesplněno</span><span><i class="mdot extra"></i>mimo plán</span></div>`;
+  const grid=`<div class="mgrid">`+dates.map(d=>{const dt=parse(d),inM=dt.getMonth()===mm,dd=days[d],evs=[];
+    dd.plan.forEach(({w,a})=>{const st=(a||w.done)?"done":(d<td?"miss":"plan"),nm=w.title||SP[w.sport]?.n||"";evs.push(`<span class="mev ${st}" style="--c:${SP[w.sport]?.c||SP.other.c}" title="${esc(nm)}">${esc(nm)}</span>`)});
+    dd.act.forEach(a=>evs.push(`<span class="mev extra" style="--c:${SP[a.cat]?.c||SP.other.c}" title="${esc(a.name)} (mimo plán)">${esc(a.name)}</span>`));
+    const more=evs.length>3?`<span class="mmore">+${evs.length-3} dalších</span>`:"";
+    return `<button class="mcell${inM?"":" out"}${d===td?" today":""}" data-wk="${iso(monday(dt))}"><span class="md">${dt.getDate()}</span>${evs.slice(0,3).join("")}${more}</button>`}).join("")+`</div>`;
+  const leg=`<div class="mleg"><span><i class="lgc done"></i>hotovo</span><span><i class="lgc plan"></i>plán</span><span><i class="lgc miss"></i>nesplněno</span><span><i class="lgc extra"></i>mimo plán</span></div>`;
   $("days").innerHTML=strip+head+grid+leg}
 function renderWeek(){
   const end=addD(wk,6),td=iso(new Date());
