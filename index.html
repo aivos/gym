@@ -262,6 +262,7 @@ function commit(mut,msg){if(!tok()){openSettings("Pro úpravy vlož GitHub klí�
   chain=job.catch(()=>{});
   return job.then(()=>{saving--;setSync()},async e=>{saving--;await loadData();render();setSync(e.message);throw e})}
 const upd=(id,f,msg)=>commit(D=>{const w=D.workouts.find(x=>x.id===id);if(w)Object.assign(w,f)},msg||"Úprava tréninku");
+const updAct=(id,note,msg)=>commit(D=>{D.anotes=D.anotes||{};const v=(note||"").trim();if(v)D.anotes[id]=v;else delete D.anotes[id]},msg||"Poznámka k aktivitě");
 function setSync(err){const s=$("sync");if(!s)return;s.textContent=err?err:saving?"Ukládám…":tok()?"Uloženo v GitHubu":"Jen pro čtení – úpravy po vložení klíče v ⚙";s.style.color=err?"var(--miss)":""}
 
 /* ---------- Strava ---------- */
@@ -487,8 +488,15 @@ function detail(w){open=w.id;const d=parse(w.date),a=match([w.date],view==="all"
   if($("zwo"))$("zwo").onclick=()=>dl(slug(w.title||"trenink")+".zwo",zwoXML(w),"application/xml");
   let arm=false;$("dl").onclick=()=>{if(!arm){arm=true;$("dl").textContent="Opravdu smazat?";return}
     commit(D=>{D.workouts=D.workouts.filter(x=>x.id!==w.id)},"Smazán trénink: "+w.title).catch(()=>{});close()}}
-function actDetail(a){open="a"+a.id;sh.innerHTML=head(a.name,"Strava · "+esc(a.start_local.slice(0,16).replace("T"," ")))+`<div class="sv" style="font-size:16px">${actLine(a)}</div>${chartsBox(a)}<p>${stravaLink(a)}</p>`;
-  ov.classList.add("open");$("cx").onclick=close;loadCharts(a)}
+function actDetail(a){open="a"+a.id;const nt=(DATA.anotes||{})[a.id]||"";
+  sh.innerHTML=head(a.name,"Strava · "+esc(a.start_local.slice(0,16).replace("T"," ")))
+    +`<div class="sv" style="font-size:16px">${actLine(a)}</div>${chartsBox(a)}`
+    +`<label for="ant" style="display:block;margin-top:14px">Moje poznámka / pocit</label><textarea id="ant" placeholder="Jak to šlo? Claude si to přečte.">${esc(nt)}</textarea>`
+    +`<div class="row"><button class="btn pri" id="asv">Uložit poznámku</button></div><div class="msg" id="ms"></div>`
+    +`<p style="margin-top:10px">${stravaLink(a)}</p>`;
+  ov.classList.add("open");$("cx").onclick=close;
+  $("asv").onclick=()=>updAct(a.id,$("ant").value,"Poznámka k aktivitě: "+a.name).then(()=>msg("Poznámka uložena.",1),e=>msg(e.message));
+  loadCharts(a)}
 
 /* ---------- activity charts ---------- */
 const SC={};
