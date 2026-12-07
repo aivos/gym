@@ -428,7 +428,118 @@
      "t": "core"
     }
    ],
-   "desc": "Dřep-dominantní + core.\n\nTýden 3: přidat + pomalá excentrická fáze (3–4 s dolů) u dřepu a výpadů – příprava na klesání (Sedmička)."
+   "desc": "Dřep-dominantní + core.\n\nTýden 3: přidat + pomalá excentrická fáze (3–4 s dolů) u dřepu a výpadů – příprava na klesání (Sedmička).",
+   "log": [
+    {
+     "exercise": "Zadní/goblet dřep",
+     "target": "3×10",
+     "sets": [
+      {
+       "weight": "30",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Rumunský mrtvý tah",
+     "target": "3×10",
+     "sets": [
+      {
+       "weight": "30",
+       "reps": "10"
+      },
+      {
+       "weight": "30",
+       "reps": "10"
+      },
+      {
+       "weight": "30",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Výpady vzad",
+     "target": "3×8/noha",
+     "sets": [
+      {
+       "weight": "14",
+       "reps": "8"
+      },
+      {
+       "weight": "14",
+       "reps": "8"
+      },
+      {
+       "weight": "14",
+       "reps": "8"
+      }
+     ]
+    },
+    {
+     "exercise": "Hip thrust",
+     "target": "3×12",
+     "sets": [
+      {
+       "weight": "10",
+       "reps": "10"
+      },
+      {
+       "weight": "10",
+       "reps": "10"
+      },
+      {
+       "weight": "10",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Pallof press",
+     "target": "3×10/strana",
+     "sets": [
+      {
+       "weight": "10",
+       "reps": "10"
+      },
+      {
+       "weight": "10",
+       "reps": "10"
+      },
+      {
+       "weight": "10",
+       "reps": "18"
+      }
+     ]
+    },
+    {
+     "exercise": "Výpony na jedné noze",
+     "target": "3×12/noha",
+     "sets": [
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      }
+     ]
+    }
+   ],
+   "done": true
   },
   {
    "id": "f1t2ut",
