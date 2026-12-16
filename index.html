@@ -178,6 +178,7 @@ textarea{min-height:90px;resize:vertical}
 .srow span{color:var(--mute);font-size:14px;text-align:center}
 .srow .rm{min-height:40px;border:0;background:none;color:var(--mute);font-size:18px}
 .adds{margin-top:8px;min-height:40px;border:1px dashed var(--line);background:none;border-radius:10px;width:100%;color:var(--mute);font-weight:600}
+.exnote{margin-top:8px;min-height:40px;padding:8px 10px;font-size:14px;background:var(--bg);border-style:dashed}
 .gymh{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
 .gymh h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:24px}
 .imp{margin-top:10px}
@@ -559,18 +560,24 @@ const fmtSet=x=>(x.weight?String(x.weight).replace(".",",")+" kg":"")+(x.weight&
 function lastFor(name,w){let best=null;const k=nrm(name);
   W().forEach(o=>{if(o.id===w.id||o.date>w.date||!Array.isArray(o.log))return;const e=o.log.find(x=>nrm(x.exercise)===k&&filled(x.sets).length);
     if(e&&(!best||o.date>best.date))best={date:o.date,sets:filled(e.sets)}});return best}
+function lastNoteFor(name,w){let best=null;const k=nrm(name);
+  W().forEach(o=>{if(o.id===w.id||o.date>w.date||!Array.isArray(o.log))return;const e=o.log.find(x=>nrm(x.exercise)===k&&String(x.note||"").trim());
+    if(e&&(!best||o.date>best.date))best={date:o.date,note:String(e.note).trim()}});return best}
 function maxHist(name){const k=nrm(name);return W().filter(o=>Array.isArray(o.log)).sort((a,b)=>a.date<b.date?-1:1).map(o=>{const e=o.log.find(x=>nrm(x.exercise)===k);return e?Math.max(0,...(e.sets||[]).map(x=>+String(x.weight).replace(",",".")||0)):0}).filter(Boolean).slice(-6)}
 let gd=null;
-function gymInit(w){gd=(Array.isArray(w.log)&&w.log.length?w.log:(w.exercises||[]).map(e=>({exercise:e.n,target:e.t,sets:[...Array(setN(e.t))].map(()=>({weight:"",reps:""}))}))).map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),sets:(e.sets||[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}))}
+function gymInit(w){gd=(Array.isArray(w.log)&&w.log.length?w.log:(w.exercises||[]).map(e=>({exercise:e.n,target:e.t,sets:[...Array(setN(e.t))].map(()=>({weight:"",reps:""}))}))).map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),note:String(e.note||""),sets:(e.sets||[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}))}
 function gymHTML(w){return `<div class="gymh"><h3>Zápis vah</h3><span class="meta">${filled(gd.flatMap(e=>e.sets)).length} sérií</span></div>`+gd.map((e,ei)=>{const l=lastFor(e.exercise,w),mh=maxHist(e.exercise);
+  const ln=lastNoteFor(e.exercise,w);
   return `<div class="ex"><div class="exh"><b>${esc(e.exercise)}</b><span class="meta">${esc(e.target)}</span></div>
   <div class="last">${l?`Minule ${esc(dm(parse(l.date)))}: ${esc(l.sets.map(fmtSet).join(" · "))}`:"Zatím bez záznamu"}${mh.length>1?` · max: ${esc(mh.join(" → "))} kg`:""}</div>
   ${e.sets.map((x,si)=>`<div class="srow"><span>${si+1}.</span><input inputmode="decimal" data-g="${ei}.${si}.weight" value="${esc(x.weight)}" placeholder="${esc(l?.sets[si]?.weight||"kg")}" aria-label="Váha kg"><span>kg ×</span><input inputmode="numeric" data-g="${ei}.${si}.reps" value="${esc(x.reps)}" placeholder="${esc(l?.sets[si]?.reps||"op.")}" aria-label="Opakování"><button class="rm" data-rm="${ei}.${si}" aria-label="Odebrat sérii">✕</button></div>`).join("")}
+  <input class="exnote" data-gn="${ei}" value="${esc(e.note||"")}" placeholder="${esc(ln?("minule: "+ln.note):"poznámka ke cviku (pocit, bolest, příště…)")}" aria-label="Poznámka ke cviku">
   <button class="adds" data-add="${ei}">+ série</button></div>`}).join("")
   +`<div class="g2" style="align-items:end"><div><label for="nx">Přidat cvik</label><input id="nx" placeholder="název cviku"></div><div><button class="btn" id="nxb" style="width:100%">Přidat</button></div></div>
   <div class="row"><button class="btn pri" id="gs">Uložit váhy</button></div><div class="msg" id="gm"></div>`}
 function gymBind(w){const box=$("gym"),re=()=>{box.innerHTML=gymHTML(w);gymBind(w)};
   box.querySelectorAll("[data-g]").forEach(i=>i.oninput=()=>{const[a,b,f]=i.dataset.g.split(".");gd[a].sets[b][f]=i.value.trim()});
+  box.querySelectorAll("[data-gn]").forEach(i=>i.oninput=()=>{gd[i.dataset.gn].note=i.value});
   box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const e=gd[b.dataset.add],p=e.sets[e.sets.length-1];e.sets.push({weight:p?.weight||"",reps:p?.reps||""});re()});
   box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.rm.split(".");gd[a].sets.splice(c,1);re()});
   $("nxb").onclick=()=>{const n=$("nx").value.trim();if(!n)return;gd.push({exercise:n,target:"",sets:[{weight:"",reps:""},{weight:"",reps:""},{weight:"",reps:""}]});re()};
@@ -610,7 +617,7 @@ function importGym(list){const items=[];
   for(const g of list){const id="gl"+String(g.id??"").replace(/[^0-9A-Za-z]/g,"").slice(0,40),date=String(g.date||"").slice(0,10);
     if(id==="gl"||!/^\d{4}-\d\d-\d\d$/.test(date)||!Array.isArray(g.entries))continue;
     items.push({id,date,sport:"strength",title:String(g.title||"Posilovna")+" (GymLog)",dur:60,done:true,src:"GymLog",
-      log:g.entries.map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),sets:(Array.isArray(e.sets)?e.sets:[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}))})}
+      log:g.entries.map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),note:String(e.note||""),sets:(Array.isArray(e.sets)?e.sets:[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}))})}
   if(!items.length)return Promise.resolve(0);
   return commit(D=>{items.forEach(it=>{const i=D.workouts.findIndex(x=>x.id===it.id);if(i<0)D.workouts.push(it);else D.workouts[i]=it})},`Import z GymLogu (${items.length})`).then(()=>items.length)}
 function openSettings(note){const gl=gymlogLocal(),cfg={gh:tok()||"",id:ST.id()||"",sec:ST.sec()||"",rt:ST.rt()||""};
