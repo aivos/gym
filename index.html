@@ -105,6 +105,14 @@ footer>div>div{margin-top:4px}
 .bar2{position:relative;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .bar2 b{position:absolute;inset:0 auto 0 0;border-radius:6px}
 h2.sec{font-size:20px;margin:18px 0 2px}
+.prg{padding:9px 0;border-bottom:1px solid var(--line)}
+.prg .pn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.prg .pn b{font-size:15px}
+.prg .pn span{font-size:12px;color:var(--mute)}
+.prg .pb{display:flex;align-items:center;gap:10px;margin-top:4px}
+.prg .spk{flex:0 0 auto;opacity:.9}
+.prg .delta{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;color:var(--mute)}
+.prg .delta.up{color:var(--ok)} .prg .delta.dn{color:var(--miss)}
 .mhead{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 4px}
 .mhead span{text-align:center;font-size:11px;color:var(--mute);font-weight:600}
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -384,7 +392,10 @@ function renderWeek(){
   acts.forEach(a=>{if(a.cat==="swim")wsm+=a.km*1000;else wkm+=a.km;wel+=a.el;wre+=a.re;wkc+=calOf(a)});
   const stat=[wkm?["Vzdálenost",wkm.toFixed(1).replace(".",",")+" km"]:0,wsm?["Plavání",Math.round(wsm)+" m"]:0,wel>5?["Převýšení",Math.round(wel)+" m"]:0,wre?["Zátěž (RE)",String(Math.round(wre))]:0,wkc?["Kalorie","~"+Math.round(wkc).toLocaleString("cs-CZ")+" kcal"]:0].filter(Boolean);
   const statsHTML=acts.length&&stat.length?`<div class="stats" style="margin-bottom:12px">${stat.map(([k,v])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div>`:"";
-  $("days").innerHTML=statsHTML+(sum.n&&tok()?'<p class="dhint">Trénink přesuneš na jiný den přetažením (na mobilu podrž prst a táhni) nebo v jeho detailu.</p>':"")+Object.entries(days).map(([d,v],i)=>{const dt=parse(d);
+  let sSess=0,sSets=0,sVol=0;
+  Object.values(days).forEach(d=>d.plan.forEach(({w})=>{if(w.sport==="strength"&&Array.isArray(w.log)){const fs=filled(w.log.flatMap(e=>e.sets||[]));if(fs.length){sSess++;sSets+=fs.length;fs.forEach(x=>{sVol+=(+String(x.weight).replace(",",".")||0)*(+x.reps||0)})}}}));
+  const silHTML=sSess?`<div class="stats" style="margin-bottom:12px"><div><b>${sSess}×</b><span>silovna</span></div><div><b>${sSets}</b><span>sérií</span></div><div><b>${Math.round(sVol).toLocaleString("cs-CZ")}</b><span>objem (kg)</span></div></div>`:"";
+  $("days").innerHTML=statsHTML+silHTML+(sum.n&&tok()?'<p class="dhint">Trénink přesuneš na jiný den přetažením (na mobilu podrž prst a táhni) nebo v jeho detailu.</p>':"")+Object.entries(days).map(([d,v],i)=>{const dt=parse(d);
     const cards=v.plan.map(({w,a})=>{const ns=Array.isArray(w.log)?filled(w.log.flatMap(e=>e.sets||[])).length:0;
       const meta=[w.dur?hm(w.dur):"",w.dist?w.dist+" km":"",w.tss?w.tss+" TSS":"",ns?ns+" sérií zapsáno":""].filter(Boolean).join(" · ");
       return `<button class="card" data-id="${esc(w.id)}"><div class="ch">${icon(w.sport)}<span class="ct">${esc(w.title||SP[w.sport]?.n)}</span>${status(w,a,d,td)}</div>
@@ -406,6 +417,9 @@ function renderAll(){
       return `<button class="lr" data-id="${esc(w.id)}"><span class="d">${DN[(dt.getDay()+6)%7]} ${dm(dt)}</span>${icon(w.sport)}<span class="t">${esc(w.title||SP[w.sport]?.n)}<small>${esc([w.dur?hm(w.dur)+" h":"",w.dist?w.dist+" km":""].filter(Boolean).join(" · "))}</small></span>${status(w,a,w.date,td)}</button>`}).join("");
     return `<button class="wkh" data-wk="${k}"><b class="num">${dm(m)} – ${dm(addD(m,6))} ${addD(m,6).getFullYear()}${k===iso(monday(new Date()))?" · tento týden":""}</b><span>${hm(p)} h · splněno ${ok}/${list.length} ›</span></button>${rows}`}).join("")}
 
+function spark(v){if(!v||v.length<2)return"";const w=76,h=22,mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
+  const p=v.map((x,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-2-(x-mn)/r*(h-4)).toFixed(1)}`).join(" ");
+  return `<svg class="spk" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="var(--strava)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 function renderStats(){
   const L=W();$("wk").innerHTML=`Přehled plnění<small>jak se daří držet plán</small>`;
   $("tot").style.display=$("sports").style.display="none";
@@ -425,6 +439,18 @@ function renderStats(){
     .map(k=>{const o=wks[k],p=pct(o.ok,o.n),m=parse(k);
       return `<button class="cmp" data-wk="${k}" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer"><span>${dm(m)}${k===now?" •":""}</span>${bar(p)}<span class="n">${o.ok}/${o.n} · ${p}% · ${hm(o.a)} h</span></button>`}).join("");
   h+=`<p class="hint" style="margin-top:12px">Splněno = trénink má odpovídající aktivitu ze Stravy nebo je ručně označený jako hotový. Budoucí tréninky se nepočítají, „•" je tento týden. Klikni na týden pro detail.</p>`;
+  const ex={};
+  W().filter(o=>o.sport==="strength"&&Array.isArray(o.log)).sort((a,b)=>a.date<b.date?-1:1)
+    .forEach(o=>o.log.forEach(e=>{const fs=filled(e.sets||[]);if(!fs.length)return;const k=nrm(e.exercise);
+      const mx=Math.max(0,...fs.map(x=>+String(x.weight).replace(",",".")||0));
+      (ex[k]=ex[k]||{name:e.exercise,pts:[]}).pts.push(mx)}));
+  const exList=Object.values(ex).filter(e=>e.pts.length>=2).sort((a,b)=>b.pts.length-a.pts.length);
+  if(exList.length){
+    h+=`<h2 class="sec">Síla – progres</h2>`+exList.map(e=>{const v=e.pts,cur=v[v.length-1],first=v.find(x=>x>0)||0,d=+(cur-first).toFixed(1),
+      cls=d>0?"up":d<0?"dn":"",arr=d>0?"▲":d<0?"▼":"→",dtxt=cur?`${cur} kg${d?` (${d>0?"+":""}${d})`:""}`:"—";
+      return `<div class="prg"><div class="pn"><b>${esc(e.name)}</b><span>${v.length}×</span></div><div class="pb">${spark(v)}<span class="delta ${cls}">${arr} ${esc(dtxt)}</span></div></div>`}).join("");
+    h+=`<p class="hint" style="margin-top:8px">Nejvyšší váha v sérii napříč zapsanými silovkami. Šipka = změna oproti prvnímu záznamu.</p>`;
+  }
   $("days").innerHTML=h}
 
 $("days").addEventListener("click",e=>{if(suppress){suppress=false;return}
