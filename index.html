@@ -187,6 +187,11 @@ textarea{min-height:90px;resize:vertical}
 .srow .rm{min-height:40px;border:0;background:none;color:var(--mute);font-size:18px}
 .adds{margin-top:8px;min-height:40px;border:1px dashed var(--line);background:none;border-radius:10px;width:100%;color:var(--mute);font-weight:600}
 .exnote{margin-top:8px;min-height:40px;padding:8px 10px;font-size:14px;background:var(--bg);border-style:dashed}
+.exanim{position:relative;width:100%;max-width:150px;aspect-ratio:1/1;margin:8px auto 2px;border-radius:10px;overflow:hidden;background:var(--panel)}
+.exanim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s ease}
+.exanim .f2{opacity:0}
+.exanim.flip .f1{opacity:0}
+.exanim.flip .f2{opacity:1}
 .gymh{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
 .gymh h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-size:24px}
 .imp{margin-top:10px}
@@ -590,11 +595,16 @@ function lastNoteFor(name,w){let best=null;const k=nrm(name);
   W().forEach(o=>{if(o.id===w.id||o.date>w.date||!Array.isArray(o.log))return;const e=o.log.find(x=>nrm(x.exercise)===k&&String(x.note||"").trim());
     if(e&&(!best||o.date>best.date))best={date:o.date,note:String(e.note).trim()}});return best}
 function maxHist(name){const k=nrm(name);return W().filter(o=>Array.isArray(o.log)).sort((a,b)=>a.date<b.date?-1:1).map(o=>{const e=o.log.find(x=>nrm(x.exercise)===k);return e?Math.max(0,...(e.sets||[]).map(x=>+String(x.weight).replace(",",".")||0)):0}).filter(Boolean).slice(-6)}
+/* --- animace cviků: free-exercise-db (public domain), 2 snímky crossfade --- */
+const EXBASE="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+const EXRULES=[["goblet","Goblet_Squat"],["bulhar","Split_Squats"],["rumunsky","Romanian_Deadlift"],["mrtvy tah","Barbell_Deadlift"],["pritah","Bent_Over_Two-Dumbbell_Row"],["veslovani","Bent_Over_Two-Dumbbell_Row"],["hip thrust","Barbell_Hip_Thrust"],["pallof","Pallof_Press"],["vypony","Calf_Raise_On_A_Dumbbell"],["tlak nad hlavu","Dumbbell_Shoulder_Press"],["shoulder press","Dumbbell_Shoulder_Press"],["kliky","Pushups"],["bench","Barbell_Bench_Press_-_Medium_Grip"],["face","Face_Pull"],["rotace","External_Rotation_with_Band"],["side","Side_Bridge"],["dead bug","Dead_Bug"],["farmar","Farmers_Walk"],["vypad","Dumbbell_Rear_Lunge"],["drep","Barbell_Squat"],["squat","Barbell_Squat"],["deadlift","Barbell_Deadlift"],["lunge","Dumbbell_Rear_Lunge"],["plank","Plank"]];
+function exId(name){const n=nrm(name);for(const[k,id]of EXRULES)if(n.includes(k))return id;return null}
 let gd=null;
 function gymInit(w){gd=(Array.isArray(w.log)&&w.log.length?w.log:(w.exercises||[]).map(e=>({exercise:e.n,target:e.t,sets:[...Array(setN(e.t))].map(()=>({weight:"",reps:""}))}))).map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),note:String(e.note||""),sets:(e.sets||[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}))}
 function gymHTML(w){return `<div class="gymh"><h3>Zápis vah</h3><span class="meta">${filled(gd.flatMap(e=>e.sets)).length} sérií</span></div>`+gd.map((e,ei)=>{const l=lastFor(e.exercise,w),mh=maxHist(e.exercise);
-  const ln=lastNoteFor(e.exercise,w);
+  const ln=lastNoteFor(e.exercise,w),exi=exId(e.exercise);
   return `<div class="ex"><div class="exh"><b>${esc(e.exercise)}</b><span class="meta">${esc(e.target)}</span></div>
+  ${exi?`<div class="exanim"><img class="f1" src="${EXBASE}${exi}/0.jpg" alt="" loading="lazy"><img class="f2" src="${EXBASE}${exi}/1.jpg" alt="" loading="lazy"></div>`:""}
   <div class="last">${l?`Minule ${esc(dm(parse(l.date)))}: ${esc(l.sets.map(fmtSet).join(" · "))}`:"Zatím bez záznamu"}${mh.length>1?` · max: ${esc(mh.join(" → "))} kg`:""}</div>
   ${e.sets.map((x,si)=>`<div class="srow"><span>${si+1}.</span><input inputmode="decimal" data-g="${ei}.${si}.weight" value="${esc(x.weight)}" placeholder="${esc(l?.sets[si]?.weight||"kg")}" aria-label="Váha kg"><span>kg ×</span><input inputmode="numeric" data-g="${ei}.${si}.reps" value="${esc(x.reps)}" placeholder="${esc(l?.sets[si]?.reps||"op.")}" aria-label="Opakování"><button class="rm" data-rm="${ei}.${si}" aria-label="Odebrat sérii">✕</button></div>`).join("")}
   <input class="exnote" data-gn="${ei}" value="${esc(e.note||"")}" placeholder="${esc(ln?("minule: "+ln.note):"poznámka ke cviku (pocit, bolest, příště…)")}" aria-label="Poznámka ke cviku">
@@ -683,6 +693,7 @@ render();
     else stravaMsg="Připojení Stravy bylo zrušeno."}
   await loadData();render();loadStrava(view!=="week");
   const refresh=async()=>{if(saving||drag||document.hidden)return;const old=SHA;await loadData();if(SHA!==old)render()};
+  setInterval(()=>document.querySelectorAll(".exanim").forEach(x=>x.classList.toggle("flip")),900);
   setInterval(refresh,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){refresh();stCache={};loadStrava(view!=="week")}});
 })();
 }
