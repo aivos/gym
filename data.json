@@ -1007,7 +1007,180 @@
      "t": "core + balanc"
     }
    ],
-   "desc": "Zadní řetězec + core, side plank proti ITB, balanc na kotník a kyčle.\n\nTýden 4: peak fáze 1 – nejtěžší váhy bloku, pořád čistě. U hlavních cviků klidně 3–6 opakování."
+   "desc": "Zadní řetězec + core, side plank proti ITB, balanc na kotník a kyčle.\n\nTýden 4: peak fáze 1 – nejtěžší váhy bloku, pořád čistě. U hlavních cviků klidně 3–6 opakování.",
+   "log": [
+    {
+     "exercise": "Mrtvý tah",
+     "target": "3×8",
+     "note": "",
+     "sets": [
+      {
+       "weight": "40",
+       "reps": "8"
+      },
+      {
+       "weight": "40",
+       "reps": "8"
+      },
+      {
+       "weight": "40",
+       "reps": "8"
+      }
+     ]
+    },
+    {
+     "exercise": "Bulharský dřep",
+     "target": "3×8/noha",
+     "note": "2x 10kg jednoručky ",
+     "sets": [
+      {
+       "weight": "10",
+       "reps": "8"
+      },
+      {
+       "weight": "10",
+       "reps": "8"
+      },
+      {
+       "weight": "10",
+       "reps": "8"
+      }
+     ]
+    },
+    {
+     "exercise": "Hip thrust",
+     "target": "3×12",
+     "note": "",
+     "sets": [
+      {
+       "weight": "10",
+       "reps": "10"
+      },
+      {
+       "weight": "10",
+       "reps": "10"
+      },
+      {
+       "weight": "10",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Nordic hamstring (asistovaný)",
+     "target": "3×6",
+     "note": "Tohle ve fitku nemám jak cvičit, leda na kladce ale to jen s parťákem.",
+     "sets": [
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      },
+      {
+       "weight": "",
+       "reps": ""
+      }
+     ]
+    },
+    {
+     "exercise": "Side plank",
+     "target": "3×30s/strana",
+     "note": "1 a 1 znamená že splněno 30s na každou stranu ",
+     "sets": [
+      {
+       "weight": "1",
+       "reps": "1"
+      },
+      {
+       "weight": "1",
+       "reps": "1"
+      },
+      {
+       "weight": "1",
+       "reps": "1"
+      }
+     ]
+    },
+    {
+     "exercise": "Balanc na jedné noze",
+     "target": "3×30s/noha",
+     "note": "",
+     "sets": [
+      {
+       "weight": "1",
+       "reps": "1"
+      },
+      {
+       "weight": "1",
+       "reps": "1"
+      },
+      {
+       "weight": "1",
+       "reps": "1"
+      }
+     ]
+    },
+    {
+     "exercise": "Bench-press",
+     "target": "",
+     "sets": [
+      {
+       "weight": "20",
+       "reps": "10"
+      },
+      {
+       "weight": "30",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      }
+     ],
+     "note": "Lehce zvýšená hlava."
+    },
+    {
+     "exercise": "Stahování horní kladky",
+     "target": "",
+     "sets": [
+      {
+       "weight": "30",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "45",
+       "reps": "10"
+      }
+     ],
+     "note": "Široká osa na zada"
+    },
+    {
+     "exercise": "Stahování kladky na triceps",
+     "target": "",
+     "sets": [
+      {
+       "weight": "12.5",
+       "reps": "10"
+      },
+      {
+       "weight": "12.5",
+       "reps": "10"
+      },
+      {
+       "weight": "12.5",
+       "reps": "10"
+      }
+     ]
+    }
+   ],
+   "done": true
   },
   {
    "id": "f1t3pa",
