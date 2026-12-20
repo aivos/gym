@@ -113,6 +113,9 @@ h2.sec{font-size:20px;margin:18px 0 2px}
 .prg .spk{flex:0 0 auto;opacity:.9}
 .prg .delta{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;color:var(--mute)}
 .prg .delta.up{color:var(--ok)} .prg .delta.dn{color:var(--miss)}
+.split{position:relative;height:12px;border-radius:6px;background:#e0a32e;overflow:hidden}
+.split b{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:6px 0 0 6px}
+.split i{position:absolute;top:-3px;bottom:-3px;left:80%;width:2px;background:var(--ink);opacity:.55}
 .mhead{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:2px 0 4px}
 .mhead span{text-align:center;font-size:11px;color:var(--mute);font-weight:600}
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -453,6 +456,17 @@ function renderStats(){
       return `<div class="prg"><div class="pn"><b>${esc(e.name)}</b><span>${v.length}×</span></div><div class="pb">${spark(v)}<span class="delta ${cls}">${arr} ${esc(dtxt)}</span></div></div>`}).join("");
     h+=`<p class="hint" style="margin-top:8px">Nejvyšší váha v sérii napříč zapsanými silovkami. Šipka = změna oproti prvnímu záznamu.</p>`;
   }
+  const z3b=(ath().hrBike||[])[1]||141,z3r=(ath().hrRun||[])[1]||149;
+  let aerM=0,anaM=0;
+  AA.forEach(a=>{if(!["run","bike","swim"].includes(a.cat)||!a.min)return;
+    let hard=false;
+    if(a.cat!=="swim"){const z3=a.cat==="bike"?z3b:z3r;hard=a.hr?a.hr>=z3:(a.re/a.min>=0.9)}
+    hard?anaM+=a.min:aerM+=a.min});
+  const tt=aerM+anaM;
+  if(tt){const ae=Math.round(aerM/tt*100),an=100-ae,
+    verd=ae>=75&&ae<=88?"pěkně v pásmu 80/20 👍":ae>88?"skoro samá aerobní — ve fázi báze OK, trochu intenzity ale neuškodí":"moc intenzity — přidej víc lehkých Z2";
+    h+=`<h2 class="sec">Aerobní vs anaerobní</h2><div class="cmp" style="border:0"><span>Poměr</span><span class="split"><b style="width:${ae}%"></b><i></i></span><span class="n">${ae}:${an}</span></div>`;
+    h+=`<p class="hint" style="margin-top:6px">Aerobní (lehké Z1–Z2) ${ae} % : ${an} % anaerobní (Z3+) — ${verd}. Cíl ≈ 80:20. Počítáno z vytrvalostních aktivit (běh/kolo/plavání) podle tepu; silovka a lezení se nepočítají.</p>`}
   $("days").innerHTML=h}
 
 $("days").addEventListener("click",e=>{if(suppress){suppress=false;return}
