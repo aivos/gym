@@ -1219,8 +1219,8 @@
    "id": "f1t3so",
    "date": "2026-12-20",
    "sport": "bike",
-   "title": "Kolo Z2 delší 90 min",
-   "dur": 90,
+   "title": "Kolo – tempo 3×12 (max 1h)",
+   "dur": 60,
    "order": 1,
    "steps": [
     {
@@ -1229,9 +1229,29 @@
      "t": "rozjetí"
     },
     {
-     "d": 75,
+     "d": 12,
+     "z": 3,
+     "t": "tempo/SST ~225–235 W"
+    },
+    {
+     "d": 5,
      "z": 2,
-     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
+     "t": "Z2 mezi"
+    },
+    {
+     "d": 12,
+     "z": 3,
+     "t": "tempo/SST ~225–235 W"
+    },
+    {
+     "d": 5,
+     "z": 2,
+     "t": "Z2 mezi"
+    },
+    {
+     "d": 11,
+     "z": 3,
+     "t": "tempo/SST ~225–235 W"
     },
     {
      "d": 5,
@@ -1239,7 +1259,7 @@
      "t": "vyjetí"
     }
    ],
-   "desc": "90 min Z2 (ROUVY nebo venku podle počasí), kadence 90+.\nPo dojetí HNED brick běh (přechod do 5 min)."
+   "desc": "Těžší hodinovka místo dlouhého Z2. 3×12 min tempo/sweet spot ~88–92 % FTP (≈225–235 W), mezi 5 min Z2."
   },
   {
    "id": "f1t3sob",
@@ -1450,19 +1470,19 @@
    "id": "f1t4so",
    "date": "2026-12-26",
    "sport": "bike",
-   "title": "Kolo Z2 delší 70 min",
-   "dur": 70,
+   "title": "Kolo Z2 50 min",
+   "dur": 50,
    "order": 1,
    "steps": [
     {
-     "d": 10,
+     "d": 5,
      "z": 1,
      "t": "rozjetí"
     },
     {
-     "d": 55,
+     "d": 40,
      "z": 2,
-     "t": "Z2 pod LT1 ~165–180 W, kadence 90+"
+     "t": "Z2 ~165–180 W, kadence 90+"
     },
     {
      "d": 5,
@@ -1470,7 +1490,7 @@
      "t": "vyjetí"
     }
    ],
-   "desc": "70 min Z2 (ROUVY nebo venku podle počasí), kadence 90+.\nPo dojetí HNED brick běh (přechod do 5 min)."
+   "desc": "Kratší sváteční Z2 (deload). Pohoda, prokrvení."
   },
   {
    "id": "f1t4sob",
