@@ -1448,6 +1448,7 @@
     {
      "exercise": "Farmářská chůze",
      "target": "",
+     "note": "",
      "sets": [
       {
        "weight": "24",
@@ -1460,6 +1461,42 @@
       {
        "weight": "24",
        "reps": "2"
+      }
+     ]
+    },
+    {
+     "exercise": "Stahování horní kladky na záda",
+     "target": "",
+     "sets": [
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "50",
+       "reps": "10"
+      },
+      {
+       "weight": "50",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Tlak na kladce na triceps",
+     "target": "",
+     "sets": [
+      {
+       "weight": "10",
+       "reps": "10"
+      },
+      {
+       "weight": "12.5",
+       "reps": "10"
+      },
+      {
+       "weight": "15",
+       "reps": "10"
       }
      ]
     }
