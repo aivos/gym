@@ -1523,53 +1523,61 @@
    "id": "f1t4ct",
    "date": "2026-12-24",
    "sport": "strength",
-   "title": "Silovna B – zadní řetězec + core",
-   "dur": 55,
+   "title": "Doma – zadní řetězec + core",
+   "dur": 40,
    "order": 1,
    "exercises": [
     {
-     "n": "Mrtvý tah",
-     "t": "3×8"
+     "n": "Bulharský dřep s batohem",
+     "t": "2×10/noha"
     },
     {
-     "n": "Bulharský dřep",
-     "t": "3×8/noha"
+     "n": "Mrtvý tah na jedné noze s batohem",
+     "t": "2×8/noha"
     },
     {
-     "n": "Hip thrust",
-     "t": "3×12"
+     "n": "Hip thrust o gauč na jedné noze",
+     "t": "2×10/noha"
     },
     {
-     "n": "Nordic hamstring (asistovaný)",
-     "t": "3×6"
+     "n": "Hamstring curl na ručníku",
+     "t": "2×8"
+    },
+    {
+     "n": "Přítahy batohu v předklonu",
+     "t": "2×12/ruka"
+    },
+    {
+     "n": "Kliky",
+     "t": "2×10–12"
     },
     {
      "n": "Side plank",
-     "t": "3×30s/strana"
+     "t": "2×30s/strana"
     },
     {
      "n": "Balanc na jedné noze",
-     "t": "3×30s/noha"
+     "t": "2×30s/noha"
     }
    ],
    "steps": [
     {
-     "d": 10,
+     "d": 6,
      "z": 1,
-     "t": "zahřátí"
+     "t": "zahřátí: kroužení kyčlí, dřepy, výpady"
     },
     {
-     "d": 35,
+     "d": 26,
      "z": 3,
      "t": "silová část"
     },
     {
-     "d": 10,
+     "d": 8,
      "z": 2,
      "t": "core + balanc"
     }
    ],
-   "desc": "Zadní řetězec + core, side plank proti ITB, balanc na kotník a kyčle.\n\nTýden 5: mírný deload před svátky – jen 2 série, intenzitu udržet."
+   "desc": "Domácí náhrada silovny B, fitka jsou přes svátky zavřená. Stačí batoh, gauč a ručník.\n\nBatoh: 8–12 kg, třeba lahve s vodou (6× 1,5 l je 9 kg).\n\nBulharský dřep: zadní noha na gauči, dolů 3 s.\nMrtvý tah na jedné noze: batoh v ruce, záda rovná, prsty druhé ruky se můžou opřít o zeď.\nHip thrust: lopatky o gauč, nahoře 1 s podržet. Když je to lehké, batoh do klína.\nHamstring curl: vleže na zádech na hladké podlaze, paty na ručníku, boky nahoře. Nohy pomalu ven 3–4 s a zpátky. Náhrada za nordic.\nPřítahy: jedna ruka opřená o židli, druhá táhne batoh k boku.\n\nTýden 5 je deload, proto jen 2 série. Do každé série si nech 2–3 opakování v rezervě."
   },
   {
    "id": "f1t4pa",
