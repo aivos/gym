@@ -189,6 +189,21 @@ textarea{min-height:90px;resize:vertical}
 .srow span{color:var(--mute);font-size:14px;text-align:center}
 .srow .rm{min-height:40px;border:0;background:none;color:var(--mute);font-size:18px}
 .adds{margin-top:8px;min-height:40px;border:1px dashed var(--line);background:none;border-radius:10px;width:100%;color:var(--mute);font-weight:600}
+.exn{display:inline-flex;align-items:center;gap:8px;flex:1 1 0}
+.q{position:relative;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--mute);background:var(--bg);color:var(--mute);font-weight:700;font-size:14px;line-height:1;padding:0}
+.q::after{content:"";position:absolute;inset:-10px}
+.q[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.why{margin:8px 0 10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:15px;line-height:1.4}
+.why[hidden]{display:none}
+.wm{color:var(--mute);font-size:14px}
+.wg{margin-top:9px}
+.wg b{display:flex;align-items:center;gap:7px;font-size:14px}
+.wg b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.opth{margin:20px 0 4px}
+.opth h4{margin:0;font:600 20px/1.2 "Barlow Condensed",sans-serif}
+.ex.opt{background:transparent;border-style:dashed}
+.ex.opt .why{background:var(--panel)}
+.hideo{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0}
 .exnote{margin-top:8px;min-height:40px;padding:8px 10px;font-size:14px;background:var(--bg);border-style:dashed}
 .exanim{width:100%;max-width:170px;aspect-ratio:1/1;margin:8px auto 2px;border-radius:10px;overflow:hidden;background:#fff}
 .exanim img{width:100%;height:100%;object-fit:contain;display:block}
@@ -608,29 +623,90 @@ function lastNoteFor(name,w){let best=null;const k=nrm(name);
 function maxHist(name){const k=nrm(name);return W().filter(o=>Array.isArray(o.log)).sort((a,b)=>a.date<b.date?-1:1).map(o=>{const e=o.log.find(x=>nrm(x.exercise)===k);return e?Math.max(0,...(e.sets||[]).map(x=>+String(x.weight).replace(",",".")||0)):0}).filter(Boolean).slice(-6)}
 /* --- animace cviků: GIF (jen pro osobní použití, media © Gym Visual) --- */
 const EXBASE="https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/";
-const EXRULES=[["goblet","videos/1760-yn8yg1r.gif"],["bulhar","videos/2368-9E25EOx.gif"],["rumunsky","videos/0085-wQ2c4XD.gif"],["mrtvy tah","videos/0032-ila4NZS.gif"],["pritah","videos/0293-BJ0Hz5L.gif"],["veslovani","videos/0293-BJ0Hz5L.gif"],["hip thrust","videos/1409-qKBpF7I.gif"],["pallof","videos/0979-9pa4H5m.gif"],["vypony","videos/0727-fKZgDEO.gif"],["tlak nad hlavu","videos/0426-A6wtbuL.gif"],["shoulder press","videos/0426-A6wtbuL.gif"],["kliky","videos/0662-I4hDWkc.gif"],["bench","videos/0025-EIeI8Vf.gif"],["face","videos/0993-sTfvVsG.gif"],["rotace","videos/0993-sTfvVsG.gif"],["side","videos/3544-5VXmnV5.gif"],["dead bug","videos/0276-iny3m5y.gif"],["farmar","videos/2133-qPEzJjA.gif"],["vypad","videos/0381-SSsBDwB.gif"],["drep","videos/0043-qXTaZnJ.gif"],["squat","videos/0043-qXTaZnJ.gif"],["deadlift","videos/0032-ila4NZS.gif"],["lunge","videos/0381-SSsBDwB.gif"],["plank","videos/3544-5VXmnV5.gif"]];
+const EXRULES=[["mrtvy tah na jedne","videos/1757-gKozT8X.gif"],["triceps","videos/0201-3ZflifB.gif"],["natazen","videos/0238-x69MAlq.gif"],["stahovani","videos/0150-eYnzaCm.gif"],["shyb","videos/0652-lBDjFxJ.gif"],["zakop","videos/0586-17lJ1kr.gif"],["predkop","videos/0585-my33uHU.gif"],["leg press","videos/0739-10Z2DXU.gif"],["biceps","videos/0294-NbVPDMW.gif"],["upaz","videos/0334-DsgkuIt.gif"],["swing","videos/0549-UHJlbu3.gif"],["goblet","videos/1760-yn8yg1r.gif"],["bulhar","videos/2368-9E25EOx.gif"],["rumunsky","videos/0085-wQ2c4XD.gif"],["mrtvy tah","videos/0032-ila4NZS.gif"],["pritah","videos/0293-BJ0Hz5L.gif"],["veslovani","videos/0293-BJ0Hz5L.gif"],["hip thrust","videos/1409-qKBpF7I.gif"],["pallof","videos/0979-9pa4H5m.gif"],["vypony","videos/0727-fKZgDEO.gif"],["tlak nad hlavu","videos/0426-A6wtbuL.gif"],["shoulder press","videos/0426-A6wtbuL.gif"],["kliky","videos/0662-I4hDWkc.gif"],["bench","videos/0025-EIeI8Vf.gif"],["face","videos/0993-sTfvVsG.gif"],["rotace","videos/0993-sTfvVsG.gif"],["side","videos/3544-5VXmnV5.gif"],["dead bug","videos/0276-iny3m5y.gif"],["farmar","videos/2133-qPEzJjA.gif"],["vypad","videos/0381-SSsBDwB.gif"],["drep","videos/0043-qXTaZnJ.gif"],["squat","videos/0043-qXTaZnJ.gif"],["deadlift","videos/0032-ila4NZS.gif"],["lunge","videos/0381-SSsBDwB.gif"],["plank","videos/3544-5VXmnV5.gif"]];
 function exId(name){const n=nrm(name);for(const[k,g]of EXRULES)if(n.includes(k))return g;return null}
-let gd=null;
-function gymInit(w){gd=(Array.isArray(w.log)&&w.log.length?w.log:(w.exercises||[]).map(e=>({exercise:e.n,target:e.t,sets:[...Array(setN(e.t))].map(()=>({weight:"",reps:""}))}))).map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),note:String(e.note||""),sets:(e.sets||[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}))}
+/* --- "?" u cviku: k čemu je dobrý pro Ivovy cíle. První shoda klíče platí, konkrétnější patří nahoru. --- */
+const GOALS={b7:["Beskydská sedmička","#c2410c"],ist:["Istria300","#2b59c3"],tri:["Šamorín a Costa Navarino","#0e8fa8"],zdr:["Prevence","#6d3fd6"]};
+const WHY=[
+[["bulhar"],"stehna, hýždě, stabilita kyčle",{b7:"Každá noha tu nese tělo sama, stejně jako ve výstupu i v seběhu. Pro sedmičku asi nejužitečnější cvik na nohy.",ist:"Srovnává rozdíl mezi levou a pravou, takže na 300 km nepřetěžuješ jednu stranu.",zdr:"Kyčel se učí držet koleno v ose, a tím šetří jeho vnější stranu (ITB)."}],
+[["step-down","step down","sestup"],"přední stehna, hýždě",{b7:"Přímá příprava na seběhy. Stehno brzdí tělo pomalu dolů, přesně jako při každém kroku z kopce, a příště tolik nebolí.",tri:"Odolnější stehna udrží tempo i v druhé půlce běhu.",zdr:"Učí koleno neuhýbat dovnitř, což šetří jeho vnější stranu (ITB)."}],
+[["step-up","step up","vystup"],"stehna, hýždě",{b7:"V podstatě krok do beskydského kopce, klidně i s batohem.",ist:"Tlačíš jednou nohou jako do pedálu ve stoupání."}],
+[["mrtvy tah na jedne","jednonoz"],"zadní strana stehen, hýždě, kotník",{b7:"Síla a rovnováha najednou, jako když v terénu došlápneš na kámen.",tri:"Klidná stojná noha znamená úspornější běžecký krok.",zdr:"Kotník a kyčel pracují celou dobu, aby tě udržely."}],
+[["rumunsky"],"zadní strana stehen, hýždě, bedra",{b7:"Zadní strana stehen přibrzďuje nohu před každým došlapem. Tady sílí v protažení, takže vydrží delší seběhy.",ist:"Záda a hýždě, které udrží předklon na kole i po mnoha hodinách.",tri:"Po kole máš unavená přední stehna a krok pak táhne hlavně zadní strana."}],
+[["mrtvy tah","deadlift"],"hýždě, zadní strana stehen, záda, úchop",{ist:"Hodně síly za málo času: hýždě a záda, ze kterých tlačíš do pedálů v kopcích.",b7:"Pevná záda pod batohem a silné hýždě do výstupů.",tri:"Silnější noha pracuje při stejném tempu na menší díl svého maxima. Kolo i běh jsou pak úspornější."}],
+[["hip thrust","bridge","mostek","most"],"hýždě",{ist:"Hýždě jsou velký motor šlápnutí. Když zabírají, uleví se stehnům.",b7:"Tlačí tě do kopce a drží pánev, i když už stehna nemůžou.",tri:"Natažení kyčle je odraz v běhu. Po hodinách v předklonu na kole se ztrácí jako první."}],
+[["nordic","hamstring","leg curl","zakop"],"zadní strana stehen",{b7:"Brzdí nohu před došlapem v seběhu. Silné hamstringy snesou víc metrů dolů a hůř se natáhnou.",tri:"Pojistka proti natažení, když běžíš svižně na unavených nohách.",ist:"Vyvažují přední stehna, která kolo zatěžuje nejvíc."}],
+[["vypad","lunge"],"stehna, hýždě, rovnováha",{b7:"Trénuje jednu nohu po druhé jako chůze do kopce. Verze vzad je ke kolenům šetrnější.",ist:"Síla každé nohy zvlášť, stejně jako při šlapání.",tri:"Drží pánev v klidu při běhu po kole."}],
+[["predkop","leg extension"],"přední stehna",{b7:"Přední stehno je v seběhu hlavní brzda.",ist:"Pomáhá do kopců, dřep ale totéž trénuje i s kyčlí a trupem. Ber ho jako doplněk."}],
+[["leg press","legpress","tlaky nohama","tlak nohama"],"stehna, hýždě",{ist:"Nohy dostanou těžkou váhu bez zátěže zad. Hodí se, když máš unavená bedra.",b7:"Síla do výstupů. Rovnováhu ale netrénuje, proto patří k bulharskému dřepu, ne místo něj."}],
+[["u zdi","wall sit"],"přední stehna",{b7:"Výdrž stehen pod stálým napětím, jako v dlouhém seběhu.",ist:"Naučí tě snášet pálení stehen ve stoupání."}],
+[["drep","squat"],"stehna, hýždě, střed těla",{ist:"Když noha utlačí víc, je každé šlápnutí do kopce menší díl tvého maxima. Na 300 km se to sečte.",b7:"Stehna zvládnou víc výstupů a v sebězích líp drží koleno.",tri:"Z kola slézáš s čerstvějšíma nohama a zbyde ti víc na běh."}],
+[["vypon","lytk","calf"],"lýtka, Achillova šlacha",{b7:"Lýtka nesou každý krok do kopce i dopad dolů, na sedmičce desetitisíckrát.",tri:"Lýtko s Achillovkou vrací energii při odrazu. Silné udrží krok i na konci půlmaratonu.",zdr:"Otužuje Achillovku a zpevňuje kotník."}],
+[["holen","tibial","spick"],"přední strana bérce",{b7:"Brzdí špičku při každém došlapu z kopce.",zdr:"Pomůže i na běžkách, kde bérce při bruslení hodně pracují."}],
+[["balanc","na jedne noze","bosu"],"kotník, kyčel, chodidlo",{b7:"V noci a v únavě rozhoduje, jestli kotník ustojí špatný krok na kameni.",tri:"Každý běžecký krok je stoj na jedné noze. Čím je klidnější, tím míň energie utíká.",zdr:"Zpevňuje kotník a kyčel, které drží koleno v ose."}],
+[["pallof"],"střed těla proti otáčení",{tri:"Trup se nenechá přetočit, takže v kraulu jede tělo vcelku a nohy neutíkají do stran.",ist:"Klidná pánev v sedle, i když šlapeš silou.",b7:"Batoh a nerovný terén tě pořád stáčejí, střed těla to drží."}],
+[["dead bug","deadbug","bird dog"],"hluboké břišní svaly, bedra",{tri:"Učí držet rovná záda, když ruce a nohy pracují proti sobě. To je přesně kraul.",ist:"Slabé břicho nechá práci na bedrech a v sedle to po pár hodinách poznáš.",b7:"Vzpřímené držení i po desítkách kilometrů."}],
+[["side","bocni"],"boční břicho, kyčel",{zdr:"Zpevňuje bok a kyčel, které drží koleno v ose. Proto ho máš v plánu kvůli ITB.",b7:"Pánev neklesá do strany ani v seběhu na unavených nohách.",tri:"Boční svaly řídí natáčení trupu v kraulu."}],
+[["plank","prkno"],"břicho, trup",{tri:"Rovné tělo ve vodě i v aerodynamickém posedu na kole.",ist:"Trup drží, takže bedra a ruce nenesou všechno samy.",b7:"Stabilita pod batohem."}],
+[["rotace trupu","woodchop","drevorub","russian","twist"],"šikmé břišní svaly",{tri:"Kraul začíná natočením trupu, ruka na něj jen navazuje.",b7:"Kontrola těla, když v terénu měníš směr."}],
+[["zkracov","crunch","leh-sed","leh sed","sedy leh","zvedani noh","ab wheel","kolecko","brich"],"břicho",{tri:"Drží tělo rovně ve vodě a pomáhá v aerodynamickém posedu.",ist:"Odlehčuje bedrům v dlouhém předklonu."}],
+[["farmar","carry"],"úchop, ramena, trup",{b7:"Úchop, ramena a trup na dlouhé hodiny s batohem, případně s hůlkami.",ist:"Ruce a ramena snesou dlouhé držení řídítek.",tri:"Vzpřímené držení těla, které se v závěru běhu hroutí jako první."}],
+[["dipy","dips","bradl"],"triceps, hrudník, ramena",{tri:"Triceps a hrudník dokončují záběr v kraulu. Na ramena je náročný, jdi jen tak hluboko, kam to nebolí.",ist:"Opora o řídítka v dlouhých sjezdech."}],
+[["triceps","tricep"],"triceps",{tri:"Triceps dokončuje záběr v kraulu, tlačí vodu podél boku až ke stehnu.",ist:"Nese horní půlku těla na řídítkách, hlavně ve sjezdech.",b7:"Pomáhá při odpichu, pokud půjdeš s hůlkami."}],
+[["natazen","pullover","pulover","straight arm"],"široký sval zádový",{tri:"Skoro kopie záběru v kraulu: natažená ruka tlačí shora dolů a pracují záda.",b7:"Stejný pohyb jako odpich hůlkou."}],
+[["stahovani","pulldown","shyb","pull-up","pull up"],"široký sval zádový, biceps",{tri:"Pro kraul nejcennější cvik na horní půlku těla. Široký sval zádový je hlavní motor záběru.",ist:"Pevná záda, když se ve stoupání opřeš do řídítek.",b7:"Záda na nošení batohu a práci s hůlkami."}],
+[["pritah","veslov","trx row"],"mezilopatkové svaly, záda",{tri:"Vyvažují záběr v kraulu a drží ramena v dobré pozici.",ist:"Nesou ramena a krk v předklonu, kde po pár hodinách začínají bolet.",b7:"Batoh pak netahá ramena dopředu."}],
+[["face","zadni rame","zadni delt","rotator","rotace"],"zadní ramena, rotátory",{tri:"Pojistka ramene. Vyvažuje tisíce záběrů kraulu, které ho táhnou dopředu.",ist:"Otevírá ramena po hodinách v předklonu."}],
+[["tlak nad hlavu","tlaky nad hlavu","shoulder press","military","arnold"],"ramena, triceps",{tri:"Stabilní rameno nad hlavou, tedy tam, kde v kraulu chytáš vodu. Přidávej pomalu, ať ho nepřetížíš.",b7:"Ramena na batoh."}],
+[["bench","klik","tlak na hrud","tlaky na hrud","peck","rozpaz"],"hrudník, triceps, přední ramena",{tri:"Pomáhá v první části záběru. Hlavní práci v kraulu ale dělají záda, proto k benchi vždycky přidej i stahování kladky nebo přítahy.",ist:"Opora o řídítka v dlouhých sjezdech.",b7:"Tady je to jen doplněk. Když máš málo času, dej přednost nohám."}],
+[["upaz","lateral raise"],"ramena",{tri:"Pomáhá přenést ruku nad vodou bez únavy. Pro tvoje závody je to spíš doplněk."}],
+[["biceps","bicep","curl"],"biceps, předloktí",{tri:"Pomáhá držet ohnutý loket v záběru. Jinak je pro tvoje závody spíš okrajový, dělej ho, když zbyde čas."}],
+[["swing"],"hýždě, zadní strana stehen, záda",{b7:"Výbušné hýždě do kopce a zároveň tep nahoře.",tri:"Rychlé natažení kyčle, stejné jako při odrazu v běhu."}],
+[["abduk","monster","clam","unoz","chuze s gumou"],"boční hýždě",{zdr:"Boční hýžďový sval drží koleno v ose. Základ proti potížím s ITB.",b7:"Pánev zůstane rovně i v dlouhém seběhu."}],
+[["adduk","vnitrni ste"],"vnitřní stehna, třísla",{b7:"Pomáhají držet stopu v nerovném terénu.",zdr:"Hodně pracují při bruslení na běžkách, silnější tolik nebolí."}],
+[["hyperext","good morning","superman","bedr"],"bedra, hýždě",{ist:"Bedra, která vydrží 300 km v předklonu.",tri:"Drží boky vysoko u hladiny.",b7:"Záda pod batohem do kopce."}],
+[["skok","jump","svihadl","plyo"],"lýtka, stehna, šlachy",{tri:"Pružnější šlachy znamenají úspornější běh.",b7:"Zvyká nohy na dopady. Přidávej pomalu a jen na odpočaté nohy."}],
+[["protah","protaz","mobil","valec","joga"],"rozsah pohybu",{tri:"Volná ramena a hrudník pro delší záběr, volné kyčle pro posed na kole.",b7:"Volné kotníky a kyčle do prudkých kopců."}]
+];
+function whyFor(name){const n=nrm(name);for(const r of WHY)if(r[0].some(k=>n.includes(k)))return r;return null}
+const whyHTML=name=>{const r=whyFor(name);return r?`<div class="wm">Zapojuje: ${esc(r[1])}</div>`+Object.entries(r[2]).map(([g,x])=>`<div class="wg" style="--c:${GOALS[g][1]}"><b>${GOALS[g][0]}</b>${esc(x)}</div>`).join(""):`<div class="wm">Tenhle cvik ještě popsaný nemám. Napiš Claudovi a doplní ho.</div>`};
+/* --- volitelné cviky: co sis přidal nad plán, se nabídne v další silovně stejné varianty (A k A, B k B) --- */
+const OPT_DAYS=35;
+const variant=w=>{const s=String(w.title||""),m=s.match(/[Ss]ilovna\s+([A-Z])(?!\p{L})/u);return m?m[1]:nrm(s.replace(/\(.*?\)/g,""))};
+const vName=w=>{const v=variant(w);return v.length===1?"silovně "+v:"tomhle tréninku"};
+const inPlan=(w,n)=>(w.exercises||[]).some(e=>nrm(e.n)===nrm(n));
+function optFor(w){const v=variant(w),hid=(DATA.optHide||{})[v]||[],from=iso(addD(parse(w.date),-OPT_DAYS)),m=new Map();
+  W().filter(o=>o.id!==w.id&&o.sport==="strength"&&o.date<w.date&&o.date>=from&&Array.isArray(o.log)&&variant(o)===v).sort((a,b)=>a.date<b.date?1:-1)
+    .forEach(o=>o.log.forEach(e=>{const k=nrm(e.exercise),n=filled(e.sets).length;if(k&&n&&!m.has(k)&&!hid.includes(k)&&!inPlan(o,e.exercise)&&!inPlan(w,e.exercise))m.set(k,{exercise:String(e.exercise),n})}));
+  return[...m.values()]}
+let gd=null;const qOpen=new Set();
+function gymInit(w){qOpen.clear();const has=Array.isArray(w.log)&&w.log.length>0;
+  gd=(has?w.log:(w.exercises||[]).map(e=>({exercise:e.n,target:e.t,sets:[...Array(setN(e.t))].map(()=>({weight:"",reps:""}))}))).map(e=>({exercise:String(e.exercise||""),target:String(e.target||""),note:String(e.note||""),sets:(e.sets||[]).map(x=>({weight:String(x.weight??""),reps:String(x.reps??"")}))}));
+  if(!(has&&w.done))optFor(w).forEach(o=>{if(!gd.some(e=>nrm(e.exercise)===nrm(o.exercise)))gd.push({exercise:o.exercise,target:"",note:"",opt:true,sets:[...Array(o.n)].map(()=>({weight:"",reps:""}))})})}
 function gymHTML(w){return `<div class="gymh"><h3>Zápis vah</h3><span class="meta">${filled(gd.flatMap(e=>e.sets)).length} sérií</span></div>`+gd.map((e,ei)=>{const l=lastFor(e.exercise,w),mh=maxHist(e.exercise);
-  const ln=lastNoteFor(e.exercise,w),exi=exId(e.exercise);
-  return `<div class="ex"><div class="exh"><b>${esc(e.exercise)}</b><span class="meta">${esc(e.target)}</span></div>
+  const ln=lastNoteFor(e.exercise,w),exi=exId(e.exercise),q=qOpen.has(nrm(e.exercise)),first=e.opt&&!gd.slice(0,ei).some(x=>x.opt);
+  return `${first?`<div class="opth"><h4>Volitelné</h4><div class="hint">Nedávno sis je v ${esc(vName(w))} přidal nad plán. Když je vynecháš, nic se neuloží.</div></div>`:""}<div class="ex${e.opt?" opt":""}"><div class="exh"><span class="exn"><b>${esc(e.exercise)}</b><button class="q" data-q="${ei}" aria-expanded="${q}" aria-controls="why${ei}" aria-label="K čemu je dobrý ${esc(e.exercise)}">?</button></span>${e.opt?`<button class="hideo" data-hide="${ei}">Příště nenabízet</button>`:`<span class="meta">${esc(e.target||(inPlan(w,e.exercise)?"":"navíc"))}</span>`}</div>
+  <div class="why" id="why${ei}"${q?"":" hidden"}>${whyHTML(e.exercise)}</div>
   ${exi?`<div class="exanim"><img src="${EXBASE}${exi}" alt="" loading="lazy"></div>`:""}
   <div class="last">${l?`Minule ${esc(dm(parse(l.date)))}: ${esc(l.sets.map(fmtSet).join(" · "))}`:"Zatím bez záznamu"}${mh.length>1?` · max: ${esc(mh.join(" → "))} kg`:""}</div>
   ${e.sets.map((x,si)=>`<div class="srow"><span>${si+1}.</span><input inputmode="decimal" data-g="${ei}.${si}.weight" value="${esc(x.weight)}" placeholder="${esc(l?.sets[si]?.weight||"kg")}" aria-label="Váha kg"><span>kg ×</span><input inputmode="numeric" data-g="${ei}.${si}.reps" value="${esc(x.reps)}" placeholder="${esc(l?.sets[si]?.reps||"op.")}" aria-label="Opakování"><button class="rm" data-rm="${ei}.${si}" aria-label="Odebrat sérii">✕</button></div>`).join("")}
   <input class="exnote" data-gn="${ei}" value="${esc(e.note||"")}" placeholder="${esc(ln?("minule: "+ln.note):"poznámka ke cviku (pocit, bolest, příště…)")}" aria-label="Poznámka ke cviku">
   <button class="adds" data-add="${ei}">+ série</button></div>`}).join("")
-  +`<div class="g2" style="align-items:end"><div><label for="nx">Přidat cvik</label><input id="nx" placeholder="název cviku"></div><div><button class="btn" id="nxb" style="width:100%">Přidat</button></div></div>
+  +`<div class="g2" style="align-items:end"><div><label for="nx">Přidat cvik</label><input id="nx" placeholder="název cviku"></div><div><button class="btn" id="nxb" style="width:100%">Přidat</button></div></div><div class="hint">Cvik s vyplněnými sériemi ti příště v ${esc(vName(w))} nabídnu jako volitelný.</div>
   <div class="row"><button class="btn pri" id="gs">Uložit váhy</button></div><div class="msg" id="gm"></div>`}
 function gymBind(w){const box=$("gym"),re=()=>{box.innerHTML=gymHTML(w);gymBind(w)};
   box.querySelectorAll("[data-g]").forEach(i=>i.oninput=()=>{const[a,b,f]=i.dataset.g.split(".");gd[a].sets[b][f]=i.value.trim()});
   box.querySelectorAll("[data-gn]").forEach(i=>i.oninput=()=>{gd[i.dataset.gn].note=i.value});
   box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const e=gd[b.dataset.add],p=e.sets[e.sets.length-1];e.sets.push({weight:p?.weight||"",reps:p?.reps||""});re()});
   box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.rm.split(".");gd[a].sets.splice(c,1);re()});
+  box.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const k=nrm(gd[b.dataset.q].exercise),o=!qOpen.has(k);o?qOpen.add(k):qOpen.delete(k);b.setAttribute("aria-expanded",o);$("why"+b.dataset.q).hidden=!o});
+  box.querySelectorAll("[data-hide]").forEach(b=>b.onclick=()=>{if(!tok()){$("gm").textContent="Pro úpravy vlož GitHub klíč v ⚙.";return}
+    const e=gd[b.dataset.hide],k=nrm(e.exercise),v=variant(w);gd.splice(b.dataset.hide,1);re();
+    commit(D=>{D.optHide=D.optHide||{};const a=D.optHide[v]=D.optHide[v]||[];if(!a.includes(k))a.push(k)},"Nenabízet: "+e.exercise+" ("+v+")").catch(x=>{if($("gm"))$("gm").textContent=x.message})});
   $("nxb").onclick=()=>{const n=$("nx").value.trim();if(!n)return;gd.push({exercise:n,target:"",sets:[{weight:"",reps:""},{weight:"",reps:""},{weight:"",reps:""}]});re()};
-  $("gs").onclick=()=>{const log=gd.map(e=>({...e,sets:e.sets.map(x=>({weight:x.weight.replace(",","."),reps:x.reps}))})),any=filled(log.flatMap(e=>e.sets)).length>0;
+  $("gs").onclick=()=>{const log=gd.filter(e=>!e.opt||filled(e.sets).length||e.note.trim()).map(e=>({exercise:e.exercise,target:e.target,note:e.note,sets:e.sets.map(x=>({weight:x.weight.replace(",","."),reps:x.reps}))})),v=variant(w),used=log.filter(e=>filled(e.sets).length).map(e=>nrm(e.exercise)),any=filled(log.flatMap(e=>e.sets)).length>0;
     $("gm").style.color="";$("gm").textContent="Ukládám…";
-    upd(w.id,any?{log,done:true}:{log},"Váhy: "+w.title).then(()=>{$("gm").style.color="var(--ok)";$("gm").textContent="Uloženo"+(any?" · trénink označen jako hotový.":".")},e=>{$("gm").textContent=e.message})}}
+    commit(D=>{const o=D.workouts.find(x=>x.id===w.id);if(o)Object.assign(o,any?{log,done:true}:{log});const h=D.optHide?.[v];if(h)D.optHide[v]=h.filter(k=>!used.includes(k))},"Váhy: "+w.title).then(()=>{$("gm").style.color="var(--ok)";$("gm").textContent="Uloženo"+(any?" · trénink označen jako hotový.":".")},e=>{$("gm").textContent=e.message})}}
 
 /* ---------- edit ---------- */
 const stepsTxt=s=>(s||[]).map(x=>`${x.d} Z${x.z} ${x.t||""}`.trim()).join("\n");
