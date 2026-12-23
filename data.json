@@ -1329,7 +1329,142 @@
      "t": "core"
     }
    ],
-   "desc": "Dřep-dominantní + core.\n\nTýden 5: mírný deload před svátky – jen 2 série, intenzitu udržet."
+   "desc": "Dřep-dominantní + core.\n\nTýden 5: mírný deload před svátky – jen 2 série, intenzitu udržet.",
+   "log": [
+    {
+     "exercise": "Zadní/goblet dřep",
+     "target": "3×10",
+     "note": "",
+     "sets": [
+      {
+       "weight": "50",
+       "reps": "10"
+      },
+      {
+       "weight": "55",
+       "reps": "10"
+      },
+      {
+       "weight": "60",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Rumunský mrtvý tah",
+     "target": "3×10",
+     "note": "",
+     "sets": [
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Výpady vzad",
+     "target": "3×8/noha",
+     "note": "",
+     "sets": [
+      {
+       "weight": "15",
+       "reps": "8"
+      },
+      {
+       "weight": "15",
+       "reps": "8"
+      },
+      {
+       "weight": "15",
+       "reps": "8"
+      }
+     ]
+    },
+    {
+     "exercise": "Hip thrust",
+     "target": "3×12",
+     "note": "Stroj ve FF",
+     "sets": [
+      {
+       "weight": "15",
+       "reps": "10"
+      },
+      {
+       "weight": "15",
+       "reps": "10"
+      },
+      {
+       "weight": "15",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Pallof press",
+     "target": "3×10/strana",
+     "note": "",
+     "sets": [
+      {
+       "weight": "12.5",
+       "reps": "10"
+      },
+      {
+       "weight": "12.5",
+       "reps": "10"
+      },
+      {
+       "weight": "12.5",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Výpony na jedné noze",
+     "target": "3×12/noha",
+     "note": "",
+     "sets": [
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      },
+      {
+       "weight": "40",
+       "reps": "10"
+      }
+     ]
+    },
+    {
+     "exercise": "Farmářská chůze",
+     "target": "",
+     "sets": [
+      {
+       "weight": "24",
+       "reps": "2"
+      },
+      {
+       "weight": "24",
+       "reps": "2"
+      },
+      {
+       "weight": "24",
+       "reps": "2"
+      }
+     ]
+    }
+   ],
+   "done": true
   },
   {
    "id": "f1t4ut",
